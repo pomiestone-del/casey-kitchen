@@ -144,13 +144,13 @@ a:hover{color:#F2777A;}
     <sc-if value="{{ noCase }}" hint-placeholder-val="{{ true }}">
     <div style="display:flex; flex-direction:column; gap:56px;">
       <sc-if value="{{ w.img }}" hint-placeholder-val="{{ false }}">
-      <figure style="margin:0;">
+      <figure style="margin:0 auto; width:100%; max-width:{{ textMax }};">
           <sc-if value="{{ w.isVid }}" hint-placeholder-val="{{ false }}"><video data-loop="1" src="{{ w.video }}" poster="{{ w.imgSrc }}" muted loop playsinline preload="none" style="display:block; width:100%; height:auto;"></video></sc-if>
           <sc-if value="{{ w.isPic }}" hint-placeholder-val="{{ true }}"><img src="{{ w.imgSrc }}" alt="{{ w.title }}" style="display:block; width:100%; height:auto;"></sc-if>
       </figure>
       </sc-if>
       <sc-if value="{{ w.pubTop }}" hint-placeholder-val="{{ false }}">
-        <section id="sec-pub" style="scroll-margin-top:24px; display:flex; flex-direction:column; gap:20px;">
+        <section id="sec-pub" style="scroll-margin-top:24px; display:flex; flex-direction:column; gap:20px; width:100%; max-width:{{ textMax }}; margin-inline:auto;">
           <h2 style="margin:0; font-size-adjust:none; display:flex; align-items:stretch; font-weight:400; line-height:1;"><span style="display:flex; align-items:center; background:#F2777A; color:#000; padding:6px 12px; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:22px; letter-spacing:0.06em;">★</span><span style="display:flex; align-items:center; padding:6px 16px; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(28px, 2.6vw, 40px);">Publication</span></h2>
           <p style="margin:0; max-width:68ch; font-size:clamp(16px, 1.15vw, 18px); line-height:1.5; color:#F5F5F5;">{{ w.pub.cite }}</p>
           <div style="display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; font-size:15px; color:#A7BECB;">
@@ -160,12 +160,12 @@ a:hover{color:#F2777A;}
         </section>
       </sc-if>
       <sc-for list="{{ w.secs }}" as="sec" hint-placeholder-count="5">
-        <section id="{{ sec.id }}" style="scroll-margin-top:24px; display:flex; flex-direction:column; gap:28px;">
+        <section id="{{ sec.id }}" style="scroll-margin-top:24px; display:flex; flex-direction:column; gap:28px; width:100%; max-width:{{ textMax }}; margin-inline:auto;">
           <sc-if value="{{ sec.hasH }}" hint-placeholder-val="{{ true }}">
             <h2 style="margin:0; font-size-adjust:none; display:flex; align-items:stretch; font-weight:400; line-height:1;"><span style="display:flex; align-items:center; background:#F5F5F5; color:#000; padding:6px 12px; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:22px; letter-spacing:0.06em;">{{ sec.n }}</span><span style="display:flex; align-items:center; padding:6px 16px; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(28px, 2.6vw, 40px);">{{ sec.h }}</span></h2>
           </sc-if>
           <sc-if value="{{ sec.hasP }}" hint-placeholder-val="{{ true }}">
-          <div style="display:flex; flex-direction:column; gap:0.9em; font-size:{{ bodySize }}; line-height:1.7; max-width:{{ textMax }};">
+          <div style="display:flex; flex-direction:column; gap:0.9em; font-size:{{ bodySize }}; line-height:1.7;">
             <sc-for list="{{ sec.ps }}" as="p" hint-placeholder-count="2">
               <p style="margin:0; text-wrap:pretty; color:{{ p.ink }};">{{ p.t }}</p>
             </sc-for>
@@ -191,7 +191,7 @@ a:hover{color:#F2777A;}
         </section>
       </sc-for>
       <sc-if value="{{ w.pubBottom }}" hint-placeholder-val="{{ false }}">
-        <section id="sec-pub" style="scroll-margin-top:24px; display:flex; flex-direction:column; gap:20px;">
+        <section id="sec-pub" style="scroll-margin-top:24px; display:flex; flex-direction:column; gap:20px; width:100%; max-width:{{ textMax }}; margin-inline:auto;">
           <h2 style="margin:0; font-size-adjust:none; display:flex; align-items:stretch; font-weight:400; line-height:1;"><span style="display:flex; align-items:center; background:#F2777A; color:#000; padding:6px 12px; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:22px; letter-spacing:0.06em;">★</span><span style="display:flex; align-items:center; padding:6px 16px; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(28px, 2.6vw, 40px);">Publication</span></h2>
           <p style="margin:0; max-width:68ch; font-size:clamp(16px, 1.15vw, 18px); line-height:1.5; color:#F5F5F5;">{{ w.pub.cite }}</p>
           <div style="display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; font-size:15px; color:#A7BECB;">
@@ -1770,7 +1770,7 @@ class Component extends DCLogic {
     const set = S ? { ...S, count: pad(S.order.length).slice(1), pos: pad(S.order.indexOf(w.id) + 1).slice(1), items: S.order.map(id => { const o = WORKS.find(x => x.id === id); const on = id === w.id; return { title: o.title, wk: o.wk || '', href: href(id), go: this.goTo(id), tag: on ? 'Now Serving' : '', bg: on ? 'rgba(0,0,0,0.07)' : 'transparent', ink: '#1A1A1A', vis: on ? 'visible' : 'hidden', aria: on ? 'page' : 'false' }; }) } : null;
     return {
       backClick: () => { try { localStorage.setItem('hk-back', '1'); } catch (e) {} },
-      ...(() => { const f = { 'plex-sans': ["'IBM Plex Sans', system-ui, sans-serif", 'clamp(16px, 1.15vw, 18px)'], geist: ["'Geist', system-ui, sans-serif", 'clamp(16px, 1.15vw, 18px)'], 'plex-mono': ["'IBM Plex Mono', ui-monospace, monospace", 'clamp(15px, 1.05vw, 17px)'], cascadia: ["'Cascadia Mono', ui-monospace, monospace", 'clamp(15px, 1.05vw, 17px)'], martian: ["'Martian Mono', monospace", 'clamp(14px, 1vw, 16px)'] }[this.props.bodyFont ?? 'plex-sans'] || ["'IBM Plex Sans', sans-serif", '17px']; return { bodyFamily: f[0], bodySize: f[1] }; })(), textMax: this.state.mobile ? '100%' : '70%',
+      ...(() => { const f = { 'plex-sans': ["'IBM Plex Sans', system-ui, sans-serif", 'clamp(16px, 1.15vw, 18px)'], geist: ["'Geist', system-ui, sans-serif", 'clamp(16px, 1.15vw, 18px)'], 'plex-mono': ["'IBM Plex Mono', ui-monospace, monospace", 'clamp(15px, 1.05vw, 17px)'], cascadia: ["'Cascadia Mono', ui-monospace, monospace", 'clamp(15px, 1.05vw, 17px)'], martian: ["'Martian Mono', monospace", 'clamp(14px, 1vw, 16px)'] }[this.props.bodyFont ?? 'plex-sans'] || ["'IBM Plex Sans', sans-serif", '17px']; return { bodyFamily: f[0], bodySize: f[1] }; })(), textMax: this.state.mobile ? '100%' : '82%',
       asideRef: this.asideRef, edgeRef: this.edgeRef,
       hasSet: !!S, set: set || { items: [] },
       ...(() => { const r = { narrower: [0, 1, 'clamp(240px, 22vw, 460px)'], narrow: [1, 3, '280px'], medium: [1, 2, '280px'], wide: [2, 3, '280px'] }[this.props.sidebar ?? 'narrower'] || [1, 4.5, '240px']; return { asideFlex: this.state.mobile ? '1 1 100%' : r[0] + ' 1 ' + r[2], mainFlex: r[1] + ' 1 520px' }; })(),
