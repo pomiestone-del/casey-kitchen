@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Casey's Kitchen</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Cascadia+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+html, body { cursor: url('assets/cursor-fork3.png') 3 3, auto; }
+a, button, label, select, summary, input[type=range], [data-sfx], [role=button], [style*='cursor:pointer'], [style*='cursor: pointer'] { cursor: url('assets/cursor-knife3.png') 3 3, pointer !important; }
+html,body{margin:0;background:#000;}
+*{box-sizing:border-box;}
+a{color:inherit;}
+a:hover{color:#F2777A;}
+@keyframes hkspark{0%{opacity:0;transform:scale(0.4)}12%{opacity:1;transform:scale(1.15)}20%,45%{opacity:1;transform:scale(1)}46%,58%{opacity:0}59%,100%{opacity:1;transform:scale(1)}}
+@keyframes hkbreathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(0.97)}}
+@keyframes hkhop{0%,100%{transform:translateY(0)}20%{transform:translateY(calc(var(--u, 1vw) * -5.2))}40%{transform:translateY(0)}60%{transform:translateY(calc(var(--u, 1vw) * -2.2))}80%{transform:translateY(0)}}
+@keyframes hkspoton{0%{opacity:0}20%{opacity:0.9}35%{opacity:0}55%{opacity:0.9}70%{opacity:0.3}85%,100%{opacity:0.9}}
+@keyframes hksway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes hkneon{0%,92%,96%,100%{opacity:1}93%,95%{opacity:0.25}}
+@keyframes hkflick{0%{opacity:1}50%{opacity:0.94}}
+@keyframes hkwiggle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes hkpanel{0%{transform:scaleX(0.1)}100%{transform:scaleX(1)}}
+@keyframes hkenter{0%{transform:translate(calc(var(--u, 1vw) * 48),0)}10%{transform:translate(calc(var(--u, 1vw) * 43),calc(var(--u, 1vw) * -0.7))}20%{transform:translate(calc(var(--u, 1vw) * 38),0)}30%{transform:translate(calc(var(--u, 1vw) * 33),calc(var(--u, 1vw) * -0.7))}40%{transform:translate(calc(var(--u, 1vw) * 28),0)}50%{transform:translate(calc(var(--u, 1vw) * 23),calc(var(--u, 1vw) * -0.7))}60%{transform:translate(calc(var(--u, 1vw) * 18),0)}70%{transform:translate(calc(var(--u, 1vw) * 13),calc(var(--u, 1vw) * -0.7))}80%{transform:translate(calc(var(--u, 1vw) * 8),0)}90%{transform:translate(calc(var(--u, 1vw) * 3),calc(var(--u, 1vw) * -0.7))}100%{transform:translate(0,0)}}
+@keyframes hkpokeA{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(calc(var(--u, 1vw) * -1.5)) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(calc(var(--u, 1vw) * -0.7)) rotate(4deg)}}
+@keyframes hkpokeB{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(calc(var(--u, 1vw) * -1.5)) rotate(-4deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(calc(var(--u, 1vw) * -0.7)) rotate(4deg)}}
+@keyframes hktw{0%,60%{opacity:1}61%,80%{opacity:0.2}81%,100%{opacity:1}}
+@keyframes hkbob{0%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@container (max-width: 1000px){.hk-th-big{width:100% !important;}}
+@container (max-width: 680px){.hk-th-small{width:100% !important;}}
+@keyframes hkblink{0%,49%{opacity:1}50%,100%{opacity:0}}
+</style>
+</helmet>
+
+<sc-if value="{{ scanFull }}" hint-placeholder-val="{{ true }}">
+  <div aria-hidden="true" style="position:fixed; inset:0; z-index:50; pointer-events:none; background:repeating-linear-gradient(to bottom, rgba(255,255,255,0.03) 0 1px, rgba(0,0,0,0.06) 1px 3px);"></div>
+</sc-if>
+<header ref="{{ heroRef }}" data-screen-label="Hero" style="container-type:inline-size; position:relative; height:calc(calc(var(--u, 1vw) * 60) + {{ mo.hx }}); background:#000; overflow:hidden; filter:{{ crtFilter }}; color:#F5F5F5; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42;">
+<sc-if value="{{ decorCrt }}" hint-placeholder-val="{{ true }}">
+  <sc-if value="{{ scanHero }}" hint-placeholder-val="{{ false }}">
+  <div aria-hidden="true" style="position:absolute; inset:0; z-index:50; pointer-events:none; background:repeating-linear-gradient(to bottom, rgba(255,255,255,0.03) 0 1px, rgba(0,0,0,0.06) 1px 3px);"></div>
+  </sc-if>
+  <div aria-hidden="true" style="position:absolute; inset:0; z-index:50; pointer-events:none; background:radial-gradient(ellipse 110% 110% at 50% 50%, transparent 70%, rgba(0,0,0,0.45) 100%);"></div>
+</sc-if>
+
+<div style="position:relative; width:{{ stageW }}; height:100%; margin-left:{{ stageML }};">
+  <div style="position:absolute; left:{{ fr.top }}; right:{{ fr.r1 }}; top:{{ fr.t1 }}; height:4px; background:#E6E6E6;"></div>
+  <div style="position:absolute; right:{{ fr.r1 }}; top:{{ fr.t1 }}; height:{{ fr.h1 }}; width:4px; background:#E6E6E6;"></div>
+  <div style="position:absolute; left:{{ fr.top2 }}; right:{{ fr.r2 }}; top:{{ fr.t2 }}; border-top:2px dashed #E6E6E6;"></div>
+  <div style="position:absolute; right:{{ fr.r2 }}; top:{{ fr.t2 }}; height:{{ fr.h2 }}; border-right:2px dashed #E6E6E6;"></div>
+  <div style="position:absolute; left:{{ fr.l1 }}; top:{{ fr.lt }}; height:{{ fr.lh }}; width:4px; background:#E6E6E6;"></div>
+  <div style="position:absolute; left:{{ fr.l2 }}; top:{{ fr.lt }}; height:{{ fr.lh }}; border-left:2px dashed #E6E6E6;"></div>
+
+  <sc-if value="{{ decorKitchen }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute; left:{{ fr.lan1 }}; top:calc(calc(var(--u, 1vw) * 5.6) + 4px); z-index:2; pointer-events:none; transform-origin:50% 0; animation:hksway 2.4s steps(2) infinite; display:{{ fr.lanD }}; flex-direction:column; align-items:center;">
+      <span style="width:2px; height:calc(var(--u, 1vw) * 3.4); background:#E6E6E6;"></span>
+      <span style="width:{{ lantern.w }}; height:{{ lantern.h }}; background-image:{{ lantern.bg }}; background-size:100% 100%;"></span>
+    </div>
+    <div style="position:absolute; left:{{ fr.lan2 }}; top:calc(calc(var(--u, 1vw) * 5.6) + 4px); z-index:2; pointer-events:none; transform-origin:50% 0; animation:hksway 2.4s steps(2) 1.2s infinite; display:{{ fr.lanD }}; flex-direction:column; align-items:center;">
+      <span style="width:2px; height:calc(var(--u, 1vw) * 6.2); background:#E6E6E6;"></span>
+      <span style="width:{{ lantern.w }}; height:{{ lantern.h }}; background-image:{{ lantern.bg }}; background-size:100% 100%;"></span>
+    </div>
+  </sc-if>
+  <sc-if value="{{ decorCrt }}" hint-placeholder-val="{{ true }}">
+  </sc-if>
+
+  <sc-if value="{{ showSpotlight }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute; inset:0; z-index:3; opacity:0.9; pointer-events:none; animation:hkspoton 0.45s steps(1) 1;">
+      <div style="position:absolute; left:36.7%; width:27.1%; top:calc(var(--u, 1vw) * 6.8); height:calc(var(--u, 1vw) * 33.6); background:#E8DDB5; clip-path:polygon(28.2% 0, 68.8% 0, 100% 100%, 0 100%);"></div>
+      <div style="position:absolute; left:36.7%; width:27.1%; top:calc(var(--u, 1vw) * 36.4); height:calc(var(--u, 1vw) * 8); background:#E8DDB5; border-radius:50%;"></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showStars }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute; left:58.5%; top:calc(calc(var(--u, 1vw) * 40) + {{ tailH }} - {{ shark.h }}); width:{{ shark.w }}; height:{{ shark.h }}; z-index:3; pointer-events:none;">
+      <sc-for list="{{ stars }}" as="s" hint-placeholder-count="0">
+        <span style="position:absolute; left:{{ s.x }}; top:{{ s.y }}; width:{{ s.w }}; height:{{ s.h }}; background-image:{{ s.bg }}; background-size:100% 100%; opacity:0; animation:{{ s.anim }};"></span>
+      </sc-for>
+    </div>
+  </sc-if>
+  <div style="position:absolute; left:0; right:calc({{ fr.r2 }} + 2px); top:0; height:calc(var(--u, 1vw) * 40); overflow:hidden; z-index:1; pointer-events:none;">
+    <div role="img" aria-label="Pixel shark chef" onClick="{{ pokeShark }}" style="pointer-events:auto; cursor:pointer; position:absolute; left:58.5%; top:calc(calc(var(--u, 1vw) * 40) + {{ tailH }} - {{ shark.h }}); width:{{ shark.w }}; height:{{ shark.h }}; background-image:{{ shark.bg }}; background-size:100% 100%; transform-origin:50% 100%; animation:{{ sharkAnim }};"></div>
+  </div>
+
+  <div ref="{{ titleRef }}" style="position:absolute; top:calc(var(--u, 1vw) * 1.6); left:{{ mo.title }}; z-index:6; mix-blend-mode:difference; pointer-events:none;">
+    <h1 style="margin:0; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-weight:500; color:#F5F5F5; letter-spacing:-0.01em;"><span style="display:block; font-size:calc(var(--u, 1vw) * 4.4); line-height:calc(var(--u, 1vw) * 4.4);">Welcome to</span><span style="display:block; font-size:calc(var(--u, 1vw) * 6); line-height:calc(var(--u, 1vw) * 6); margin-top:calc(var(--u, 1vw) * 0.2);">Casey’s Kitchen</span></h1>
+  </div>
+
+  <div style="position:absolute; inset:0; z-index:6; mix-blend-mode:difference; pointer-events:none; font-size:calc(var(--u, 1vw) * 2); line-height:1.1; color:#F5F5F5;">
+    <sc-if value="{{ roleInline }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute; left:2.6%; top:calc(var(--u, 1vw) * 13.8); display:flex; flex-wrap:wrap; gap:calc(var(--u, 1vw) * 0.4) calc(var(--u, 1vw) * 1.6); letter-spacing:0.04em;">
+        <span>▶ Creative Technologist</span>
+        <span>▶ Artist</span>
+        <span>▶ Game Designer</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ roleRight }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; right:2.2%; top:calc(var(--u, 1vw) * 5.4); display:flex; flex-direction:column; align-items:flex-end; gap:calc(var(--u, 1vw) * 0.5); letter-spacing:0.04em; text-align:right;">
+        <span>Creative Technologist <span style="color:#A7BECB;">01</span></span>
+        <span>Artist <span style="color:#A7BECB;">02</span></span>
+        <span>Game Designer <span style="color:#A7BECB;">03</span></span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ roleType }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; left:{{ mo.role }}; top:calc(var(--u, 1vw) * 13.8); font-size:calc(var(--u, 1vw) * 2.4); letter-spacing:0.04em; white-space:nowrap;">
+        <span style="color:#A7BECB;">&gt; I am </span><span ref="{{ roleRef }}"></span><span style="animation:hkblink 1s infinite;">▌</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ roleTags }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; left:2.6%; top:calc(var(--u, 1vw) * 14); display:flex; flex-wrap:wrap; gap:calc(var(--u, 1vw) * 0.8); font-size:calc(var(--u, 1vw) * 1.7); letter-spacing:0.06em;">
+        <span style="border:calc(var(--u, 1vw) * 0.25) solid #F5F5F5; padding:calc(var(--u, 1vw) * 0.3) calc(var(--u, 1vw) * 0.9);">Creative Technologist</span>
+        <span style="border:calc(var(--u, 1vw) * 0.25) solid #F5F5F5; padding:calc(var(--u, 1vw) * 0.3) calc(var(--u, 1vw) * 0.9);">Artist</span>
+        <span style="border:calc(var(--u, 1vw) * 0.25) solid #F5F5F5; padding:calc(var(--u, 1vw) * 0.3) calc(var(--u, 1vw) * 0.9);">Game Designer</span>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ tableSmooth }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute; left:{{ fr.l2 }}; right:{{ fr.r2 }}; top:calc(var(--u, 1vw) * 40.7); height:calc(var(--u, 1vw) * 8.8); z-index:1; pointer-events:none; background:linear-gradient(to bottom, rgba(230,230,230,0.30) 0 calc(var(--u, 1vw) * 1.466), rgba(230,230,230,0.20) calc(var(--u, 1vw) * 1.466) calc(var(--u, 1vw) * 2.932), rgba(230,230,230,0.13) calc(var(--u, 1vw) * 2.932) calc(var(--u, 1vw) * 4.398), rgba(230,230,230,0.08) calc(var(--u, 1vw) * 4.398) calc(var(--u, 1vw) * 5.864), rgba(230,230,230,0.04) calc(var(--u, 1vw) * 5.864) calc(var(--u, 1vw) * 7.33), rgba(230,230,230,0.015) calc(var(--u, 1vw) * 7.33) calc(var(--u, 1vw) * 8.8));"></div>
+  </sc-if>
+  <sc-if value="{{ tableBlue }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute; left:{{ fr.l2 }}; right:{{ fr.r2 }}; top:calc(var(--u, 1vw) * 40.7); height:calc(var(--u, 1vw) * 8.8); z-index:1; pointer-events:none; background:linear-gradient(to bottom, rgba(167,190,203,0.36) 0 calc(var(--u, 1vw) * 1.466), rgba(167,190,203,0.25) calc(var(--u, 1vw) * 1.466) calc(var(--u, 1vw) * 2.932), rgba(167,190,203,0.16) calc(var(--u, 1vw) * 2.932) calc(var(--u, 1vw) * 4.398), rgba(167,190,203,0.10) calc(var(--u, 1vw) * 4.398) calc(var(--u, 1vw) * 5.864), rgba(167,190,203,0.05) calc(var(--u, 1vw) * 5.864) calc(var(--u, 1vw) * 7.33), rgba(167,190,203,0.02) calc(var(--u, 1vw) * 7.33) calc(var(--u, 1vw) * 8.8));"></div>
+  </sc-if>
+  <sc-if value="{{ tableDither }}" hint-placeholder-val="{{ true }}">
+  <div style="position:absolute; left:{{ fr.l2 }}; right:{{ fr.r2 }}; top:calc(var(--u, 1vw) * 40.7); height:{{ dither.h }}; z-index:1; pointer-events:none; background-image:{{ dither.bg }}; background-size:{{ dither.w }} 100%; background-repeat:repeat-x;"></div>
+  </sc-if>
+  <div style="position:absolute; inset:0; z-index:4; pointer-events:none;">
+    <div style="position:absolute; left:{{ fr.l2 }}; right:{{ fr.r2 }}; top:calc(var(--u, 1vw) * 40); height:calc(var(--u, 1vw) * 0.733); background:#E6E6E6;"></div>
+    
+  </div>
+
+  <div ref="{{ beltRef }}" style="position:absolute; left:calc({{ fr.l2 }} + 2px); right:calc({{ fr.r2 }} + 2px); top:0; height:calc(var(--u, 1vw) * 60); overflow:hidden; pointer-events:none;">
+  <div ref="{{ plateTrackRef }}" style="position:absolute; left:0; top:0; height:calc(var(--u, 1vw) * 50); display:none; z-index:4; mix-blend-mode:difference; pointer-events:none; will-change:transform;">
+    <sc-for list="{{ beltItems }}" as="item" hint-placeholder-count="6">
+      <div style="position:relative; flex:none; width:calc(var(--u, 1vw) * 32.6); height:calc(var(--u, 1vw) * 50);">
+        <div style="position:absolute; left:50%; top:calc(calc(var(--u, 1vw) * 34.6) - {{ plateRing.h }} / 2); width:{{ plateRing.w }}; height:{{ plateRing.h }}; transform:translateX(-50%); background-image:{{ plateRing.bg }}; background-size:100% 100%;"></div>
+      </div>
+    </sc-for>
+  </div>
+  <div ref="{{ trackRef }}" style="position:absolute; left:0; top:0; height:calc(var(--u, 1vw) * 50); display:flex; z-index:5; pointer-events:none; will-change:transform;">
+    <sc-for list="{{ beltItems }}" as="item" hint-placeholder-count="6">
+      <div style="position:relative; flex:none; width:calc(var(--u, 1vw) * 32.6); height:calc(var(--u, 1vw) * 50);">
+        <div data-sfx="select" data-sfx-hover="1" onClick="{{ item.onPick }}" title="{{ item.title }}" style="position:absolute; left:50%; top:calc(var(--u, 1vw) * 27.9); width:calc(var(--u, 1vw) * 14); height:calc(var(--u, 1vw) * 12); transform:translateX(-50%); display:flex; align-items:flex-end; justify-content:center; cursor:pointer; pointer-events:auto;">
+          <sc-if value="{{ item.img }}" hint-placeholder-val="{{ false }}">
+            <div role="img" aria-label="{{ item.title }}" style="flex:none; width:{{ item.dW }}; height:{{ item.dH }}; image-rendering:pixelated; background-image:{{ item.bgImg }}; background-size:contain; background-repeat:no-repeat; background-position:center bottom;"></div>
+          </sc-if>
+          <sc-if value="{{ item.noImg }}" hint-placeholder-val="{{ true }}">
+            <div style="width:70%; height:60%; background:repeating-linear-gradient(135deg, #1a1a1a 0 6px, #262626 6px 12px); color:#A7BECB; display:flex; align-items:center; justify-content:center; font-size:15px; text-align:center;"></div>
+          </sc-if>
+        </div>
+        <div style="position:absolute; left:0; right:0; top:calc(var(--u, 1vw) * 41.6); text-align:center; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:max(12px, calc(var(--u, 1vw) * 1.7)); letter-spacing:0.08em; color:#A7BECB; pointer-events:none;"><span style="display:inline-block; white-space:nowrap; background:#000; padding:0 calc(var(--u, 1vw) * 0.6);">Dish {{ item.no }}</span></div>
+      </div>
+    </sc-for>
+  </div>
+  </div>
+
+  <div onClick="{{ pokeShark }}" aria-label="Poke the chef" style="position:absolute; left:calc(58.5% + calc(var(--u, 1vw) * 3.7)); width:calc(var(--u, 1vw) * 14.6); top:calc(calc(var(--u, 1vw) * 40) + {{ tailH }} - {{ shark.h }}); height:calc({{ shark.h }} - {{ tailH }}); z-index:6; cursor:pointer;"></div>
+  <button onPointerDown="{{ ringDown }}" onClick="{{ ringKey }}" onMouseEnter="{{ bellIn }}" onMouseLeave="{{ bellOut }}" aria-label="Ring the bell" style="position:absolute; left:{{ mo.bell }}; top:calc(calc(var(--u, 1vw) * 45.4) + {{ mo.mx }}); padding:0; border:none; outline:none; -webkit-tap-highlight-color:transparent; background:transparent; cursor:pointer; z-index:6; display:flex; align-items:flex-start; gap:calc(var(--u, 1vw) * 0.6); color:#E8DDB5; font:calc(var(--u, 1vw) * 2.2)/1 'Cascadia Mono', ui-monospace, monospace;">
+    <span style="margin-top:calc(var(--u, 1vw) * 1); opacity:{{ markOpacity }};">{{ markL }}</span>
+    <span style="display:block; width:{{ bell.w }}; height:{{ bell.h }}; background-image:{{ bell.bg }}; background-size:100% 100%; transform:{{ bellT }}; transform-origin:50% 0; animation:{{ bellAnim }};"></span>
+    <span style="margin-top:calc(var(--u, 1vw) * 1); opacity:{{ markOpacity }};">{{ markR }}</span>
+  </button>
+
+  <div style="position:absolute; right:{{ mo.stats }}; left:{{ mo.statsL }}; top:{{ mo.statsTop }}; z-index:6; display:flex; align-items:center; gap:calc(var(--u, 1vw) * 2.4); font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:max(13px, calc(var(--u, 1vw) * 2)); line-height:1; color:#F5F5F5;">
+    <a data-sfx="link" href="#about" style="white-space:nowrap; color:#F5F5F5; text-decoration:none;" style-hover="color:#F2777A;">About</a>
+    <a data-sfx="link" href="https://drive.google.com/file/d/1cpehTXJamX44wv1HpdBuCpvQOq1acXrq/view?usp=sharing" target="_blank" rel="noopener" style="white-space:nowrap; color:#F5F5F5; text-decoration:none;" style-hover="color:#F2777A;">CV</a>
+    <button onClick="{{ toggleMute }}" aria-label="{{ soundAria }}" title="{{ soundAria }}" style="all:unset; cursor:pointer; display:flex; align-items:center; color:#F5F5F5;" style-hover="color:#F2777A;"><svg viewBox="0 0 11 9" shape-rendering="crispEdges" fill="currentColor" style="display:block; height:0.85em; width:auto;"><rect x="0" y="3" width="2" height="3"></rect><rect x="2" y="2" width="1" height="5"></rect><rect x="3" y="1" width="1" height="7"></rect><rect x="4" y="0" width="1" height="9"></rect><sc-if value="{{ soundOn }}" hint-placeholder-val="{{ true }}"><rect x="6" y="3" width="1" height="3"></rect><rect x="8" y="1" width="1" height="1"></rect><rect x="9" y="2" width="1" height="5"></rect><rect x="8" y="7" width="1" height="1"></rect></sc-if><sc-if value="{{ soundOff }}" hint-placeholder-val="{{ false }}"><rect x="6" y="2" width="1" height="1"></rect><rect x="7" y="3" width="1" height="1"></rect><rect x="8" y="4" width="1" height="1"></rect><rect x="9" y="5" width="1" height="1"></rect><rect x="10" y="6" width="1" height="1"></rect><rect x="10" y="2" width="1" height="1"></rect><rect x="9" y="3" width="1" height="1"></rect><rect x="7" y="5" width="1" height="1"></rect><rect x="6" y="6" width="1" height="1"></rect></sc-if></svg></button>
+  </div>
+  <sc-if value="{{ servedCard }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute; left:0; right:0; top:calc(var(--u, 1vw) * 17.4); z-index:8; display:flex; justify-content:center; pointer-events:none;">
+    <div ref="{{ dialogRef }}" style="pointer-events:auto; transform-origin:50% 0; background:#E6E6E6; padding:calc(var(--u, 1vw) * 0.3); clip-path:polygon(calc(var(--u, 1vw) * 0.733) 0, calc(100% - calc(var(--u, 1vw) * 0.733)) 0, calc(100% - calc(var(--u, 1vw) * 0.733)) calc(var(--u, 1vw) * 0.733), 100% calc(var(--u, 1vw) * 0.733), 100% calc(100% - calc(var(--u, 1vw) * 0.733)), calc(100% - calc(var(--u, 1vw) * 0.733)) calc(100% - calc(var(--u, 1vw) * 0.733)), calc(100% - calc(var(--u, 1vw) * 0.733)) 100%, calc(var(--u, 1vw) * 0.733) 100%, calc(var(--u, 1vw) * 0.733) calc(100% - calc(var(--u, 1vw) * 0.733)), 0 calc(100% - calc(var(--u, 1vw) * 0.733)), 0 calc(var(--u, 1vw) * 0.733), calc(var(--u, 1vw) * 0.733) calc(var(--u, 1vw) * 0.733));">
+      <div style="background:#000; color:#F5F5F5; padding:calc(var(--u, 1vw) * 0.8) calc(var(--u, 1vw) * 1.3); font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:max(14px, calc(var(--u, 1vw) * 1.6)); line-height:1.1; text-align:center; white-space:nowrap; clip-path:polygon(calc(var(--u, 1vw) * 0.733) 0, calc(100% - calc(var(--u, 1vw) * 0.733)) 0, calc(100% - calc(var(--u, 1vw) * 0.733)) calc(var(--u, 1vw) * 0.733), 100% calc(var(--u, 1vw) * 0.733), 100% calc(100% - calc(var(--u, 1vw) * 0.733)), calc(100% - calc(var(--u, 1vw) * 0.733)) calc(100% - calc(var(--u, 1vw) * 0.733)), calc(100% - calc(var(--u, 1vw) * 0.733)) 100%, calc(var(--u, 1vw) * 0.733) 100%, calc(var(--u, 1vw) * 0.733) calc(100% - calc(var(--u, 1vw) * 0.733)), 0 calc(100% - calc(var(--u, 1vw) * 0.733)), 0 calc(var(--u, 1vw) * 0.733), calc(var(--u, 1vw) * 0.733) calc(var(--u, 1vw) * 0.733));">
+        <div style="color:#F2777A;">Order Up!</div>
+        <div style="font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:max(17px, calc(var(--u, 1vw) * 2)); margin-top:calc(var(--u, 1vw) * 0.3);">{{ ticketTitle }}</div>
+        <div style="display:block; width:max(180px, calc(var(--u, 1vw) * 20)); margin:calc(var(--u, 1vw) * 0.4) auto 0; white-space:normal; font-size:max(12px, calc(var(--u, 1vw) * 1.3)); line-height:1.15; color:#A7BECB;"><span style="white-space:normal;">“{{ ticketNote }}”</span></div>
+        <button data-sfx="select" onClick="{{ viewServed }}" style="margin-top:calc(var(--u, 1vw) * 0.4); font:inherit; font-size:max(14px, calc(var(--u, 1vw) * 1.5)); min-height:32px; padding:0; border:none; background:none; color:#E8DDB5; cursor:pointer;" style-hover="color:#F5F5F5;">▶ View Dish <span style="animation:hkblink 1s infinite;">_</span></button>
+      </div>
+    </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ showBubble }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ bubbleIdle }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute; right:calc(41.5% + calc(var(--u, 1vw) * 0.3)); top:calc(calc(var(--u, 1vw) * 40) + {{ tailH }} - {{ shark.h }} * 0.64); transform:translateY(-100%); z-index:7; pointer-events:none; display:flex; align-items:flex-end;">
+      <div style="background:#F5F5F5; color:#000; padding:calc(var(--u, 1vw) * 0.6) calc(var(--u, 1vw) * 1.1); font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:max(13px, calc(var(--u, 1vw) * 1.7)); line-height:1.1; width:max-content; max-width:max(150px, calc(var(--u, 1vw) * 30)); white-space:normal; text-wrap:pretty; clip-path:polygon(calc(var(--u, 1vw) * 0.733) 0, calc(100% - calc(var(--u, 1vw) * 0.733)) 0, calc(100% - calc(var(--u, 1vw) * 0.733)) calc(var(--u, 1vw) * 0.733), 100% calc(var(--u, 1vw) * 0.733), 100% calc(100% - calc(var(--u, 1vw) * 0.733)), calc(100% - calc(var(--u, 1vw) * 0.733)) calc(100% - calc(var(--u, 1vw) * 0.733)), calc(100% - calc(var(--u, 1vw) * 0.733)) 100%, calc(var(--u, 1vw) * 0.733) 100%, calc(var(--u, 1vw) * 0.733) calc(100% - calc(var(--u, 1vw) * 0.733)), 0 calc(100% - calc(var(--u, 1vw) * 0.733)), 0 calc(var(--u, 1vw) * 0.733), calc(var(--u, 1vw) * 0.733) calc(var(--u, 1vw) * 0.733));"><span ref="{{ bubbleRef }}"></span><span style="animation:hkblink 0.8s infinite;">_</span></div>
+      <div style="display:flex; flex-direction:column; align-items:flex-start; margin-bottom:calc(var(--u, 1vw) * 0.4);">
+        <span style="width:calc(var(--u, 1vw) * 0.733); height:calc(var(--u, 1vw) * 0.733); background:#F5F5F5;"></span>
+        <span style="width:calc(var(--u, 1vw) * 0.733); height:calc(var(--u, 1vw) * 0.733); background:#F5F5F5; margin-left:calc(var(--u, 1vw) * 0.733);"></span>
+      </div>
+    </div>
+    </sc-if>
+  </sc-if>
+  <div ref="{{ ticketRef }}" style="position:absolute; left:{{ mo.prompt }}; max-width:{{ mo.promptMax }}; top:calc(calc(var(--u, 1vw) * 47.2) + {{ mo.mx }}); transform:{{ tkTf }}; z-index:8; font-size:max(14px, calc(var(--u, 1vw) * 2)); line-height:1.15; display:flex; gap:calc(var(--u, 1vw) * 1.6); align-items:baseline;">
+    <sc-if value="{{ notServed }}" hint-placeholder-val="{{ true }}">
+      <span><sc-if value="{{ tagMobile }}" hint-placeholder-val="{{ false }}"><span style="display:block; margin-bottom:0.7em; font-size:0.78em; line-height:1.4; color:#F5F5F5; font-weight:400; text-wrap:pretty;">I cook up playful interactions between people, technology, and the physical world.</span></sc-if>{{ prompt }} <span style="animation:hkblink 1s infinite;">▌</span></span>
+    </sc-if>
+    <sc-if value="{{ servedInline }}" hint-placeholder-val="{{ false }}">
+      <span style="display:flex; align-items:baseline; gap:calc(var(--u, 1vw) * 1.4); white-space:nowrap;">
+        <span style="color:#F2777A;">Order Up!</span>
+        <span style="font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:calc(var(--u, 1vw) * 2.4); color:#F5F5F5;">{{ ticketTitle }}</span>
+        <button data-sfx="select" onClick="{{ viewServed }}" style="font:inherit; padding:0; border:none; background:none; color:#E8DDB5; cursor:pointer; pointer-events:auto;" style-hover="color:#F5F5F5;">▶ View Dish <span style="animation:hkblink 1s infinite;">_</span></button>
+      </span>
+    </sc-if>
+
+  </div>
+
+</div>
+</header>
+
+<main id="menu" data-screen-label="Menu" style="position:relative; z-index:1; filter:none; background:{{ mt.bg }}; color:{{ mt.ink }}; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; padding:calc(var(--u, 1vw) * 0.6) 7% calc(var(--u, 1vw) * 14);">
+  <div style="position:absolute; left:0; right:0; top:calc(var(--u, 1vw) * -8); height:calc(var(--u, 1vw) * 8.1); z-index:7; pointer-events:none;">
+    <div aria-hidden="true" style="position:absolute; inset:0; transform:translateY(-3px); background:#F4F8FA; clip-path:polygon(0 57.5%, 14.6% 38.75%, 36% 97.5%, 46.4% 38.75%, 60.5% 83.75%, 72% 38.75%, 87.1% 83.75%, 100% 2.5%, 100% 100%, 0 100%);"></div><div style="position:absolute; inset:0; background:{{ mt.bg }}; clip-path:polygon(0 57.5%, 14.6% 38.75%, 36% 97.5%, 46.4% 38.75%, 60.5% 83.75%, 72% 38.75%, 87.1% 83.75%, 100% 2.5%, 100% 100%, 0 100%);"></div>
+    <sc-for list="{{ edgePx }}" as="p" hint-placeholder-count="0">
+      <span style="position:absolute; left:{{ p.x }}; top:{{ p.y }}; width:calc(var(--u, 1vw) * 0.733); height:calc(var(--u, 1vw) * 0.733); background:{{ p.c }};"></span>
+    </sc-for>
+  </div>
+  <h2 style="margin:0; text-align:right; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-weight:400; font-size:calc(var(--u, 1vw) * 7); line-height:1;">Menu</h2>
+  <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px 16px; margin-top:calc(var(--u, 1vw) * 1); font-size:clamp(15px, calc(var(--u, 1vw) * 1.5), 20px); letter-spacing:0.04em; white-space:normal;">
+    <span style="font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:none; font-size:clamp(13px, calc(var(--u, 1vw) * 1.1), 15px); letter-spacing:0; text-align:right; max-width:100%;">■ Please inform the chef of any allergies</span>
+  </div>
+
+
+  <div ref="{{ tabsRef }}" style="position:sticky; top:0; z-index:20; background:{{ mt.bg }}; margin:calc(var(--u, 1vw) * 2.4) -7.6% 0; padding:12px 7.6%; isolation:isolate; display:flex; flex-wrap:wrap; gap:clamp(8px, calc(var(--u, 1vw) * 1.2), 16px);">
+    
+    <sc-if value="{{ tabFlat }}" hint-placeholder-val="{{ false }}">
+    <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="6">
+      <button data-sfx="tab" data-sfx-hover="1" onClick="{{ tab.onClick }}" style="font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:17px; letter-spacing:0.04em; height:clamp(28px, calc(var(--u, 1vw) * 3.6), 40px); padding:0 14px; border:none; cursor:pointer; position:relative; background:{{ tab.bg }}; color:{{ tab.ink }};" style-hover="background:#000; color:#F5F5F5;"><span style="position:relative; z-index:2; display:flex; align-items:center; gap:6px;"><span style="opacity:{{ tab.curOp }};">{{ tab.cur }}</span><span style="position:relative;"><span style="visibility:hidden;">{{ tab.label }}</span><span style="position:absolute; left:0; top:0; white-space:nowrap;">{{ tab.shown }}</span></span></span></button>
+    </sc-for>
+    </sc-if>
+    <sc-if value="{{ tabBevel }}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
+        <button data-sfx="tab" data-sfx-hover="1" onClick="{{ tab.onClick }}" style="font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:18px; letter-spacing:0.04em; height:clamp(30px, calc(var(--u, 1vw) * 3.8), 42px); padding:0 16px; border:none; cursor:pointer; position:relative; outline:3px solid #000; background:{{ tab.bg }}; color:{{ tab.ink }}; box-shadow:{{ tab.bevel }}; transform:{{ tab.press }};" style-hover="filter:brightness(1.06);"><span style="position:relative; z-index:2; display:flex; align-items:center; gap:6px;"><span style="opacity:{{ tab.curOp }};">{{ tab.cur }}</span><span style="position:relative;"><span style="visibility:hidden;">{{ tab.label }}</span><span style="position:absolute; left:0; top:0; white-space:nowrap;">{{ tab.shown }}</span></span></span></button>
+      </sc-for>
+    </sc-if>
+    <sc-if value="{{ tabHybrid }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex; align-items:center; gap:10px; width:100%;">
+        <button onClick="{{ prevCat }}" aria-label="Previous category" style="flex:none; width:40px; height:40px; border:none; background:#000; color:#F5F5F5; font:20px/1 'Cascadia Mono', ui-monospace, monospace; cursor:pointer;" style-hover="background:#F2777A; color:#000;">◀</button>
+        <div style="flex:1; min-width:0; display:flex; flex-wrap:{{ mo.tabWrap }}; overflow-x:{{ mo.tabOverflow }}; scrollbar-width:none; justify-content:{{ mo.tabJustify }}; align-items:center; gap:6px 4px;">
+          <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
+            <button data-sfx="tab" data-sfx-hover="1" onClick="{{ tab.onClick }}" style="height:40px; padding:0 14px; border:none; cursor:pointer; white-space:nowrap; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(17px, calc(var(--u, 1vw) * 1.6), 21px); color:#000; background:{{ tab.hbg }}; box-shadow:{{ tab.hshadow }};" style-hover="color:#F5F5F5; background:#000;"><span style="position:relative;"><span style="visibility:hidden;">{{ tab.label }}</span><span style="position:absolute; left:0; top:0; white-space:nowrap;">{{ tab.shown }}</span></span></button>
+          </sc-for>
+        </div>
+        <button onClick="{{ nextCat }}" aria-label="Next category" style="flex:none; width:40px; height:40px; border:none; background:#000; color:#F5F5F5; font:20px/1 'Cascadia Mono', ui-monospace, monospace; cursor:pointer;" style-hover="background:#F2777A; color:#000;">▶</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ tabSelector }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px calc(var(--u, 1vw) * 2); width:100%;">
+        <span style="font-size:18px; letter-spacing:0.1em; color:#000;">Category</span>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button onClick="{{ prevCat }}" aria-label="Previous category" style="width:40px; height:40px; border:none; background:#000; color:#F5F5F5; font:20px/1 'Cascadia Mono', ui-monospace, monospace; cursor:pointer;" style-hover="background:#F2777A; color:#000;">◀</button>
+          <div style="min-width:clamp(180px, calc(var(--u, 1vw) * 20), 280px); height:40px; padding:0 16px; background:#F5F5F5; color:#000; display:flex; align-items:center; justify-content:center; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(18px, calc(var(--u, 1vw) * 1.8), 24px); white-space:nowrap; box-shadow:4px 4px 0 #000;">{{ catShown }}</div>
+          <button onClick="{{ nextCat }}" aria-label="Next category" style="width:40px; height:40px; border:none; background:#000; color:#F5F5F5; font:20px/1 'Cascadia Mono', ui-monospace, monospace; cursor:pointer;" style-hover="background:#F2777A; color:#000;">▶</button>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
+            <button data-sfx="tab" data-sfx-hover="1" onClick="{{ tab.onClick }}" title="{{ tab.label }}" aria-label="{{ tab.label }}" style="width:14px; height:14px; padding:0; border:3px solid #000; background:{{ tab.dot }}; cursor:pointer;" style-hover="background:#F2777A;"></button>
+          </sc-for>
+        </div>
+        <span style="margin-left:auto; font-size:18px; letter-spacing:0.08em; color:#000;">{{ catCount }}</span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ tabWindow }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px calc(var(--u, 1vw) * 2.4); background:#000; border:3px solid #F5F5F5; box-shadow:inset 0 0 0 3px #000, inset 0 0 0 5px #F5F5F5, 4px 4px 0 #000; padding:12px 22px;">
+        <sc-for list="{{ tabs }}" as="tab" hint-placeholder-count="5">
+          <button data-sfx="tab" data-sfx-hover="1" onClick="{{ tab.onClick }}" style="font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:20px; letter-spacing:0.06em; padding:2px 0; border:none; background:none; cursor:pointer; color:{{ tab.wink }};" style-hover="color:#F2777A;"><span style="display:flex; align-items:center; gap:8px;"><span style="visibility:{{ tab.curVis }}; animation:{{ tab.curAnim }};">▶</span><span style="position:relative;"><span style="visibility:hidden;">{{ tab.label }}</span><span style="position:absolute; left:0; top:0; white-space:nowrap;">{{ tab.shown }}</span></span></span></button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+
+  <div class="hk-menu-list" style="container-type:inline-size; display:flex; flex-direction:column; gap:clamp(20px, calc(var(--u, 1vw) * 3), 44px); margin-top:clamp(28px, calc(var(--u, 1vw) * 4.5), 64px);">
+    <sc-for list="{{ menuItems }}" as="w" hint-placeholder-count="9">
+      <a data-sfx="select" data-sfx-hover="1" data-reveal="1" id="{{ w.anchor }}" href="{{ w.href }}" onClick="{{ w.pick }}" onMouseEnter="{{ w.enter }}" onMouseLeave="{{ w.leave }}" style="position:relative; display:flex; flex-wrap:wrap; align-items:{{ w.align }}; gap:clamp(18px, calc(var(--u, 1vw) * 3), 44px); text-decoration:none; color:{{ w.rowInk }}; background:{{ w.rowBg }}; padding:clamp(16px, calc(var(--u, 1vw) * 2), 28px) 8.14%; margin:0 -8.14%;">
+        <span class="{{ w.thCls }}" style="position:relative; flex:none; width:{{ w.th.w }}; max-width:100%;">
+          <sc-if value="{{ w.sel }}" hint-placeholder-val="{{ false }}">
+            <span aria-hidden="true" style="position:absolute; width:clamp(14px, 1.6vw, 22px); aspect-ratio:1; z-index:2; pointer-events:none; left:-10px; top:-10px; border-left:5px solid #F2777A; border-top:5px solid #F2777A;"></span>
+            <span aria-hidden="true" style="position:absolute; width:clamp(14px, 1.6vw, 22px); aspect-ratio:1; z-index:2; pointer-events:none; right:-10px; top:-10px; border-right:5px solid #F2777A; border-top:5px solid #F2777A;"></span>
+            <span aria-hidden="true" style="position:absolute; width:clamp(14px, 1.6vw, 22px); aspect-ratio:1; z-index:2; pointer-events:none; left:-10px; bottom:-10px; border-left:5px solid #F2777A; border-bottom:5px solid #F2777A;"></span>
+            <span aria-hidden="true" style="position:absolute; width:clamp(14px, 1.6vw, 22px); aspect-ratio:1; z-index:2; pointer-events:none; right:-10px; bottom:-10px; border-right:5px solid #F2777A; border-bottom:5px solid #F2777A;"></span>
+          </sc-if>
+          <span style="position:relative; z-index:1; display:flex; align-items:stretch; justify-content:flex-start; width:{{ w.th.imgW }}; aspect-ratio:{{ w.boxAr }}; margin:0; animation:{{ w.bob }}; background:{{ w.th.surf }}; border:{{ w.th.rim }}; padding:{{ w.th.pad }}; clip-path:{{ w.th.clip }};">
+            <sc-if value="{{ w.img }}" hint-placeholder-val="{{ false }}">
+              <sc-if value="{{ w.isVid }}" hint-placeholder-val="{{ false }}"><video data-loop="1" src="{{ w.video }}" poster="{{ w.imgSrc }}" autoplay muted loop playsinline preload="metadata" style="display:block; width:100%; height:100%; object-fit:cover; object-position:{{ w.pos }};"></video></sc-if><sc-if value="{{ w.isPic }}" hint-placeholder-val="{{ true }}"><img src="{{ w.imgSrc }}" alt="{{ w.title }}" loading="lazy" style="display:block; width:100%; height:100%; object-fit:{{ w.fit }}; object-position:{{ w.pos }};"></sc-if>
+            </sc-if>
+            <sc-if value="{{ w.noImg }}" hint-placeholder-val="{{ true }}">
+              <span style="width:100%; height:100%; background:repeating-linear-gradient(135deg, {{ mt.phA }} 0 6px, {{ mt.phB }} 6px 12px); outline:1px solid {{ mt.ink }}; display:flex; align-items:center; justify-content:center; font-size:14px;">img</span>
+            </sc-if>
+          </span>
+          <sc-if value="{{ w.th.plate }}" hint-placeholder-val="{{ false }}">
+            <span aria-hidden="true" style="position:relative; display:block; width:100%; aspect-ratio:13 / 5; margin-top:-23%; background-image:{{ plate.bg }}; background-size:100% 100%;"></span>
+          </sc-if>
+          <sc-if value="{{ w.th.tray }}" hint-placeholder-val="{{ false }}">
+            <span aria-hidden="true" style="display:block; height:6px; margin-top:6px; background:currentColor;"></span>
+          </sc-if>
+          <sc-if value="{{ w.th.shadow }}" hint-placeholder-val="{{ true }}">
+            <span aria-hidden="true" style="display:block; width:{{ w.th.shW }}; height:6px; margin:{{ w.th.shM }} auto 0; background:rgba(0,0,0,0.32);"></span>
+          </sc-if>
+        </span>
+        <span style="flex:1 1 300px; min-width:min(300px, 100%); align-self:{{ w.colSelf }}; display:flex; flex-direction:column; gap:8px;">
+          <span style="display:flex; flex-wrap:{{ mo.tabWrapRow }}; align-items:center; gap:8px 14px;">
+            <span style="flex:none; width:calc(var(--u, 1vw) * 1.6); min-width:14px; font-size:clamp(16px, calc(var(--u, 1vw) * 2), 26px); line-height:1; color:#F2777A;">{{ w.cursor }}</span>
+            <span style="flex:none; font-size:clamp(15px, calc(var(--u, 1vw) * 1.5), 20px); color:{{ w.metaInk }};">■{{ w.num }}</span>
+            <span role="img" aria-label="{{ w.type }}" style="flex:none; width:{{ w.icon.w }}; height:{{ w.icon.h }}; background-image:{{ w.icon.bg }}; background-size:100% 100%;"></span>
+            <span style="background:{{ w.titleBg }}; color:{{ w.titleInk }}; padding:2px 6px; margin-left:-6px; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(20px, calc(var(--u, 1vw) * 2.4), 34px); line-height:1.05; white-space:normal; overflow-wrap:anywhere; min-width:0; flex:0 1 auto;">{{ w.title }}</span><sc-if value="{{ w.star }}" hint-placeholder-val="{{ false }}"><span style="flex:none; color:#F2777A; font-size:clamp(18px, calc(var(--u, 1vw) * 2), 26px); line-height:1;">★</span></sc-if>
+            <span style="flex:1; min-width:20px; overflow:hidden; white-space:nowrap; font-size:17px; color:{{ w.metaInk }}; display:{{ mo.dots }};">{{ dots }}</span>
+            <sc-if value="{{ w.wip }}" hint-placeholder-val="{{ false }}"><span style="font-size:18px; white-space:nowrap; background:#000; color:#F5F5F5; padding:0 8px;">Coming Soon</span></sc-if>
+            <sc-if value="{{ w.live }}" hint-placeholder-val="{{ true }}"><span style="font-size:18px; white-space:nowrap;">{{ w.year }}</span></sc-if>
+          </span>
+          <sc-if value="{{ w.star }}" hint-placeholder-val="{{ false }}">
+            <span style="display:flex; flex-wrap:wrap; gap:6px 10px; padding-left:calc(clamp(18px, calc(var(--u, 1vw) * 2.4), 30px) + 14px);">
+              <sc-for list="{{ w.awards }}" as="a" hint-placeholder-count="1">
+                <span style="font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:none; font-size:15px; font-weight:600; line-height:1.2; white-space:nowrap; background:#F2777A; color:#000; padding:5px 10px;">★ {{ a.t }}</span>
+              </sc-for>
+            </span>
+          </sc-if>
+          <span style="font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:none; font-size:15px; line-height:1.65; max-width:62ch; padding-left:calc(clamp(18px, calc(var(--u, 1vw) * 2.4), 30px) + 14px);">{{ w.desc }}</span>
+          <span style="display:flex; flex-direction:column; gap:8px; margin-top:{{ w.tagsMt }}; padding-left:calc(clamp(18px, calc(var(--u, 1vw) * 2.4), 30px) + 14px); font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:none; font-size:13px; line-height:1.3; color:{{ w.metaInk }};">
+            <span style="display:flex; flex-wrap:wrap; gap:6px;">
+              <sc-for list="{{ w.catsList }}" as="c" hint-placeholder-count="2">
+                <span style="white-space:nowrap; margin-right:10px;">■ {{ c.t }}</span>
+              </sc-for>
+            </span>
+          </span>
+        </span>
+      </a>
+    </sc-for>
+  </div>
+</main>
+
+<section id="about" data-screen-label="About" style="filter:none; position:relative; background:#000; color:#F5F5F5; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; padding:calc(calc(var(--u, 1vw) * 8) + 80px) 7% 48px;">
+  <div style="position:absolute; left:0; right:0; top:-1px; height:calc(var(--u, 1vw) * 7.5); transform:scaleY(-1); pointer-events:none;">
+    <div aria-hidden="true" style="position:absolute; inset:0; transform:translateY(-3px); background:#F4F8FA; clip-path:polygon(0 57.5%, 14.6% 38.75%, 36% 97.5%, 46.4% 38.75%, 60.5% 83.75%, 72% 38.75%, 87.1% 83.75%, 100% 2.5%, 100% 100%, 0 100%);"></div><div style="position:absolute; inset:0; background:{{ mt.bg }}; clip-path:polygon(0 57.5%, 14.6% 38.75%, 36% 97.5%, 46.4% 38.75%, 60.5% 83.75%, 72% 38.75%, 87.1% 83.75%, 100% 2.5%, 100% 100%, 0 100%);"></div>
+    <sc-for list="{{ edgePx }}" as="p" hint-placeholder-count="0">
+      <span style="position:absolute; left:{{ p.x }}; top:{{ p.y }}; width:calc(var(--u, 1vw) * 0.733); height:calc(var(--u, 1vw) * 0.733); background:{{ p.c }};"></span>
+    </sc-for>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; gap:56px calc(var(--u, 1vw) * 8); align-items:flex-end;">
+    <div data-reveal="1" style="flex:0 0 auto;">
+      <div style="position:relative; width:{{ shark.w }}; height:{{ shark.h }};"><div role="img" aria-label="Pixel shark chef" style="width:100%; height:100%; background-image:{{ shark.bg }}; background-size:100% 100%;"></div><img src="assets/casey.jpg" alt="Casey Hanyu Zhang" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 30%; opacity:0; transition:opacity 0.25s steps(4); cursor:pointer;" style-hover="opacity:1;"></div>
+      <div style="height:4px; background:#E6E6E6;"></div>
+      <div style="height:4px; background:#E6E6E6; margin-top:8px;"></div>
+    </div>
+    <div data-reveal="1" style="flex:1 1 380px; min-width:0;">
+      <h2 style="margin:0; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-weight:400; font-size:clamp(36px, calc(var(--u, 1vw) * 5.6), 88px); line-height:1;">About the chef</h2>
+      <p style="margin:28px 0 0; font-size:clamp(20px, calc(var(--u, 1vw) * 1.9), 26px); line-height:1.35; max-width:44ch; text-wrap:pretty;">You are in Casey’s kitchen. The chef, Casey Hanyu Zhang, is a Creative Technologist cooking up virtual worlds at the intersection of Game Design, XR and Physical Computing. There is a <a href="https://drive.google.com/file/d/1cpehTXJamX44wv1HpdBuCpvQOq1acXrq/view?usp=sharing" target="_blank" rel="noopener" style="background:#F5F5F5; color:#000; padding:0 4px; text-decoration:none;" style-hover="background:#F2777A;">Resume</a> on the counter and a door to the chef’s office.</p>
+      <div style="margin-top:18px; font-size:clamp(20px, calc(var(--u, 1vw) * 1.9), 26px);">&gt;<span style="animation:hkblink 1s infinite;">_</span></div>
+      <div style="margin-top:32px; display:flex; flex-direction:column; gap:10px; font-size:18px; max-width:560px;">
+        <a href="mailto:pomiestone@gmail.com" style="display:flex; gap:10px; text-decoration:none;"><span style="color:#A7BECB;">Email</span><span style="flex:1; overflow:hidden; white-space:nowrap; color:#A7BECB; opacity:0.5;">{{ dots }}</span><span style="white-space:nowrap;">pomiestone@gmail.com</span></a>
+        <a href="https://www.instagram.com/pomiestone/" target="_blank" rel="noopener" style="display:flex; gap:10px; text-decoration:none;"><span style="color:#A7BECB;">Instagram</span><span style="flex:1; overflow:hidden; white-space:nowrap; color:#A7BECB; opacity:0.5;">{{ dots }}</span><span style="white-space:nowrap;">@pomiestone</span></a>
+        <a href="https://drive.google.com/file/d/1cpehTXJamX44wv1HpdBuCpvQOq1acXrq/view?usp=sharing" target="_blank" rel="noopener" style="display:flex; gap:10px; text-decoration:none;"><span style="color:#A7BECB;">CV</span><span style="flex:1; overflow:hidden; white-space:nowrap; color:#A7BECB; opacity:0.5;">{{ dots }}</span><span style="white-space:nowrap;">View resume ↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;menuTheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;pale&quot;,&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;pale&quot;,&quot;tsType&quot;:&quot;'pale'|'light'|'dark'&quot;},&quot;beltSpeed&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:36,&quot;min&quot;:0,&quot;max&quot;:160,&quot;step&quot;:2,&quot;unit&quot;:&quot;px/s&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;showSpotlight&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;roleLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;inline&quot;,&quot;right&quot;,&quot;typewriter&quot;,&quot;tags&quot;],&quot;default&quot;:&quot;typewriter&quot;,&quot;tsType&quot;:&quot;'inline'|'right'|'typewriter'|'tags'&quot;},&quot;decor&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;none&quot;,&quot;kitchen&quot;,&quot;crt&quot;,&quot;all&quot;],&quot;default&quot;:&quot;all&quot;,&quot;tsType&quot;:&quot;'none'|'kitchen'|'crt'|'all'&quot;},&quot;tableGradient&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;bands-blue&quot;,&quot;bands&quot;,&quot;dither&quot;],&quot;default&quot;:&quot;bands-blue&quot;,&quot;tsType&quot;:&quot;'bands-blue'|'bands'|'dither'&quot;},&quot;scanlines&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;full&quot;,&quot;hero&quot;],&quot;default&quot;:&quot;full&quot;,&quot;tsType&quot;:&quot;'full'|'hero'&quot;},&quot;rowHover&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;arcade&quot;,&quot;black&quot;,&quot;soft&quot;,&quot;none&quot;],&quot;default&quot;:&quot;arcade&quot;,&quot;tsType&quot;:&quot;'arcade'|'black'|'soft'|'none'&quot;},&quot;crtCurve&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;orderCard&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;card&quot;,&quot;inline&quot;],&quot;default&quot;:&quot;card&quot;,&quot;tsType&quot;:&quot;'card'|'inline'&quot;},&quot;edgeDots&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;tabStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;hybrid&quot;,&quot;selector&quot;,&quot;window&quot;,&quot;bevel&quot;,&quot;flat&quot;],&quot;default&quot;:&quot;hybrid&quot;,&quot;tsType&quot;:&quot;'hybrid'|'selector'|'window'|'bevel'|'flat'&quot;},&quot;menuPlate&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;platter&quot;,&quot;plate&quot;,&quot;tray&quot;,&quot;none&quot;],&quot;default&quot;:&quot;none&quot;,&quot;tsType&quot;:&quot;'platter'|'plate'|'tray'|'none'&quot;},&quot;menuImgSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:640,&quot;min&quot;:120,&quot;max&quot;:900,&quot;step&quot;:10,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;menuSmallSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:320,&quot;min&quot;:100,&quot;max&quot;:480,&quot;step&quot;:10,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;},&quot;spotlightSec&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:10,&quot;min&quot;:3,&quot;max&quot;:30,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;}}">
+const DONE = [
+  { id: 16, dish: 'assets/dish3-wobbly.png', cover: 'assets/wobbly-collage2.jpg', title: 'Wobbly Love', year: '2026', type: 'Game', cats: ['Game', 'Physical Computing'], team: 'Siyin Yan, Amelie Zhang, Jancy Luo, Xin Yi', tools: 'Unity, Arduino, pressure sensors, relay, blower', desc: 'Your date is a real inflatable tube man — hold his hand when he reaches out' },
+  { id: 9, dish: 'assets/dish3-flora.png', title: 'HeyFlora', year: '2026', type: 'Physical Computing', cats: ['Physical Computing', 'Research'], team: 'Kiki Keqi Niu, Zihan Gao', tools: 'XIAO ESP32S3, soil / light / bio-signal sensing, pneumatics', cover: 'assets/heyflora-cover.jpg', desc: 'Children become plant doctors who hear, see and feel a real plant’s vital signs' },
+  { id: 24, cover: 'assets/fs-cover.jpg', title: 'Flying Shark', year: 'In Progress', type: 'Physical Computing', cats: ['Physical Computing'], team: 'Jacob Feit Mann, Yulan Shen', tools: 'Arduino Nano 33 IoT, DRV8833, perfboard, helium shark balloon', desc: 'Hacking an RC shark balloon so our own code can steer it' },
+  { id: 1, dish: 'assets/dish3-smell.png', cover: 'assets/smell-storm-cover2.jpg', title: 'Smell Storm', year: '2025', type: 'Game', cats: ['Game'], team: '', tools: 'Unity', img: 'assets/smell-storm-cut.png', desc: 'Role-play as a durian inside a fridge' },
+  { id: 23, cover: 'assets/sc-cover.jpg', title: 'Small Climb', year: 'In Progress', type: 'Game', cats: ['Game', 'Physical Computing'], team: 'Jon Topielski, Ziqi Yuan, Alex, Simon', tools: '', desc: 'Climb with three fingers, keep two on the wall' },
+  { id: 12, dish: 'assets/dish3-chompy.png', cover: 'assets/chompy-cover.jpg', title: 'Chompy Chompy', year: '2026', type: 'Physical Computing', cats: ['Physical Computing', 'Fabrication'], team: '', tools: 'Laser cutter, Flexcut3D, Arduino, Python, MediaPipe', desc: 'Follows your hand, bites when you make a fist' },
+  { id: 22, cover: 'assets/br-eyes-cover.jpg', title: 'Blood Ritual', year: '2026', type: 'Physical Computing', cats: ['Physical Computing'], team: 'Yulan Shen', tools: 'Arduino Uno, PCA9685 servo driver, raindrop sensor, 8 servos', desc: 'Drip fake blood into a pumpkin and its eyeballs come alive' },
+  { id: 10, cover: 'assets/gills-cover.jpg', title: 'Gills, Please!', year: '2026', type: 'Game', cats: ['Game', 'Physical Computing'], team: 'Serena Shirui Yan, Linda Chen', tools: '', desc: 'Breathe through a real mask to survive a subway packed with sardines' },
+  { id: 11, cover: 'assets/nn-cover.jpg', title: 'No Neck No Anchor', year: '2026', type: 'Game', cats: ['Game', 'Physical Computing'], team: 'Serena Shirui Yan, Yifei Chen', tools: 'Arduino, MPU6050', desc: 'Aim and pat a plush seal to launch it across the ice' },
+  { id: 21, cover: 'assets/sa-cover.jpg', title: 'Sharks Again and Again', year: '2026', type: 'Fabrication', cats: ['Fabrication'], team: '', tools: 'Band saw, drill press, laser cutter, Blender, Illustrator', desc: 'Three shark-themed fabrication exercises: a box, a charm chain, slotted skeletons' },
+  { id: 13, cover: 'assets/hc-cover2.jpg', title: 'hand cranked: shark spraying water', year: '2026', type: 'Physical Computing', cats: ['Physical Computing', 'Fabrication'], team: '', tools: 'Blender, balsa wood, foam, arcade button, Arduino', desc: 'Turn the crank and a yarn-wrapped shark bobs up and sprays water' },
+  { id: 2, dish: 'assets/dish3-moon.png', cover: 'assets/moon-cover2.jpg', title: 'Moon & Back', year: '2025', type: 'Game', cats: ['Game', 'Physical Computing'], team: 'Serena Shirui Yan', tools: 'Unity, Arduino', desc: 'Co-op puzzles, played by rotating a physical moon' },
+  { id: 4, cover: 'assets/bird-cover2.jpg', title: 'Bird’s Dream', year: '2025', type: 'Game', cats: ['Game', 'Physical Computing'], team: 'Kiki Keqi Niu, Hailu Zhang', tools: 'Unity, Arduino, FSRs', desc: 'Rhythm fighting with boxing gloves and a dance pad' },
+  { id: 5, cover: 'assets/bloom-cover3.jpg', title: 'Blooming Conductor', year: '2025', type: 'Game', cats: ['Game', 'AR & VR'], team: 'Zixiang Technology', tools: 'Unity, shaders, MR hand tracking', desc: 'Revive a withered garden with your bare hands, in MR' },
+  { id: 6, cover: 'assets/gilded-cover.jpg', title: 'Gilded Core', year: '2025', type: 'Art', cats: ['Art'], team: '', tools: 'UE5', desc: 'Durian-inspired neo-classical city center' },
+  { id: 7, cover: 'assets/echo-cover.jpg', title: 'Echoing City', year: '2025', type: 'Art', cats: ['Art'], team: '', tools: 'Blender, Photoshop', desc: 'Remote city built to listen for signals from the stars' },
+  { id: 3, cover: 'assets/fries-cover2.jpg', title: 'Fries on the Pier', year: '2024', type: 'Game', cats: ['Game', 'AR & VR'], team: 'Zhuyao Li, Rourou Wen, Nuozhe Bai, Jing Xiao', tools: 'UE5, VR', desc: 'Snatch fries as a seagull in VR' },
+];
+const WIP = [];
+const ALL = [...DONE, ...WIP];
+// Chef's picks: these go on the belt, in this order. Edit the notes freely.
+const PICKS = [
+  [16, 'Your date is a real tube man. Now an alt.ctrl.GDC 2027 finalist.'],
+  [9, 'My undergrad thesis, grown into a UIST 2026 poster.'],
+  [2, 'Co-op puzzles you play by turning a real moon. Asia Trans-a Gold.'],
+  [12, 'Follows your hand and bites. 430K+ views.'],
+];
+const WORKS = PICKS.map(([id, why]) => ({ ...DONE.find(w => w.id === id), why }));
+const FEATURED = PICKS.map(p => p[0]);
+const AWARDS = { 9: ['UIST 2026 Poster'], 16: ['alt.ctrl.GDC 2027 Finalist'], 12: ['430K+ views on Instagram'], 10: ['GGJ 2026 Best Gameplay', 'GGJ 2026 Best Teamwork'], 1: ['ICIAD Bronze Award', 'Asia Trans-a Design Bronze 2025'], 2: ['Asia Trans-a Design Gold 2025'] };
+const BLOG_URL = 'https://example.com/itp-blog';
+const CATS = ['Game', 'Physical Computing', 'Fabrication', 'Art', 'AR & VR', 'Research'];
+const ICON_OF = { 'Game': 'Game', 'Physical Computing': 'Installation', 'Fabrication': 'Installation', 'Art': 'Art', 'AR & VR': 'VR / MR', 'Research': 'Art' };
+const MENU_THEMES = {
+  pale: { bg: '#C4D8E0', ink: '#2B2B2B', tab: '#F5F5F5', tabInk: '#000000', phA: '#D6E4EA', phB: '#C4D8E0' },
+  light: { bg: '#A7BECB', ink: '#F5F5F5', tab: '#F5F5F5', tabInk: '#000000', phA: '#BADAE3', phB: '#A7BECB' },
+  dark: { bg: '#16031A', ink: '#F5F5F5', tab: '#2a1a33', tabInk: '#F5F5F5', phA: '#2a1a33', phB: '#16031A' },
+};
+const UNIT = 'clamp(4px, calc(var(--u, 1vw) * 0.7), 10px)';
+const COPIES = 3, N = WORKS.length;
+const mod = (a, n) => ((a % n) + n) % n;
+
+function scale2x(rows) {
+  const H = rows.length, W = Math.max(...rows.map(r => r.length));
+  const g = (x, y) => (y < 0 || y >= H || x < 0 || x >= W) ? '.' : (rows[y][x] || '.');
+  const out = [];
+  for (let y = 0; y < H; y++) { let r0 = '', r1 = '';
+    for (let x = 0; x < W; x++) { const P = g(x, y), A = g(x, y - 1), B = g(x + 1, y), C = g(x - 1, y), D = g(x, y + 1);
+      r0 += (C === A && C !== D && A !== B ? A : P) + (A === B && A !== C && B !== D ? B : P);
+      r1 += (D === C && D !== B && C !== A ? C : P) + (B === D && B !== A && D !== C ? D : P); }
+    out.push(r0, r1); }
+  return out;
+}
+const SPRITE_U = 'clamp(4.7px, calc(var(--u, 1vw) * 0.733), 10px)';
+function sprite(rows, pal, raw) {
+  if (raw !== true) { const f = typeof raw === 'number' ? raw : 1.5, s2 = scale2x(rows), H = Math.round(rows.length * f), Wd = Math.round(Math.max(...rows.map(r => r.length)) * f);
+  rows = [];
+  for (let y = 0; y < H; y++) { let r = ''; const sy = s2[Math.min(s2.length - 1, Math.floor(y * 2 / f))]; for (let x = 0; x < Wd; x++) r += sy[Math.floor(x * 2 / f)] || '.'; rows.push(r); } }
+  const w = Math.max(...rows.map(r => r.length)); let rects = '';
+  rows.forEach((r, y) => { for (let x = 0; x < r.length; x++) { const c = pal[r[x]]; if (c) rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${c}"/>`; } });
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${rows.length}" preserveAspectRatio="none" shape-rendering="crispEdges">${rects}</svg>`;
+  return { bg: `url("data:image/svg+xml,${encodeURIComponent(svg)}")`, w: `calc(${w} * ${SPRITE_U})`, h: `calc(${rows.length} * ${SPRITE_U})` };
+}
+const SHARK = sprite([
+  '..............HHHH.HHHH...',
+  '............HHHHHHHHHHH...',
+  '...........HHHHHHHHHHHHH..',
+  '...........HHHHHHHHHHHHh..',
+  '..........HHHHHHHHHHHHh...',
+  '..........CHHHHHHHHHhh....',
+  '..........CHhHhHhHhh......',
+  '..........CHhHhHhHhh......',
+  '..........CHhHhHhHhh......',
+  '.........DDEEEEEhhhh......',
+  '.........EEEEEEEB.........',
+  '.......F.EEEEEEEF.........',
+  '.........EEEEEEE..........',
+  '.......EEEEEEEEEEEE.......',
+  '.......EEEEEEEEEEEEE......',
+  '......EEEEEEEEEEEEEEE.....',
+  '.....EEEEEEEEEEEEEEEE.....',
+  '.....EEEOOEEEEEOOOEEE.....',
+  '.....JJJJKOONOOKKJJJE.....',
+  '.....JgJgKKKKKKKKgJgE.....',
+  '.....JgJgKKKKKKKKgJgE.....',
+  '.....JgJgKKKKKKKKgJgEE....',
+  '....EJJJJKKKKKKKKJJJEE....',
+  '...EEJJJJKKKKKKKKJJJEEE...',
+  '...EEJJJJKKKKKKKKJJJEEE...',
+  '..EEEJJJJKKKKKKKKJJJEEEE..',
+  '.EEEEJJJJKKKKKKKKJJJEEEE..',
+  '.....JJJJKKKKKKKKJJJEEEEE.',
+  '.....JJJJKKKKKKKKJJJE.....',
+  '.....JJJJKKKKKKKKJJJE.....',
+  '.....JJJJJKKKKKKJJJJE.....',
+  '......JJJJJJJJJJJJJJ......',
+  '........JJJJJJJJJJ........',
+  '.......EEEEEEEEEEEE.......',
+  '.......EEEEEEEEEEEE.......',
+  '........EEEEEEEEEEE....E..',
+  '.........EEEEEEEEEEEE..E..',
+  '..........EEEEEEEEEEEEE...',
+  '..........EEEEEEEEEEEEE...',
+], { H: '#F5F5F5', h: '#CCCCCC', B: '#233037', C: '#1c262c', D: '#46606f', E: '#7d99ad', F: '#dadad4', G: '#7e898d', I: '#191b1c', O: '', J: '#c9c9c0', K: '#f2f2ec', L: '#9c9c95', N: '', g: '#7a8589' }, true);
+const LANTERN = sprite([
+  '..DDDDD..',
+  '.RRrRrRR.',
+  'RRRrRrRRR',
+  'RRRrRrRRR',
+  'RRRrRrRRR',
+  'RRRrRrRRR',
+  '.RRrRrRR.',
+  '..DDDDD..',
+  '....S....',
+  '...S.S...',
+], { R: '#F2777A', r: '#C9555A', D: '#555555', S: '#E8DDB5' }, true);
+const DITHER = (() => { const B = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], rows = [];
+  for (let y = 0; y < 11; y++) { const d = 0.85 * Math.pow(1 - y / 10, 1.6); let r = ''; for (let x = 0; x < 8; x++) r += (B[y % 4][x % 4] + 0.5) / 16 < d ? 'W' : '.'; rows.push(r); }
+  return sprite(rows, { W: '#5c6a72' }, true); })();
+const BELL = sprite([
+  '....W....',
+  '....S....',
+  '..CCCCC..',
+  '.CWCCCCc.',
+  '.CCCCCCc.',
+  '.CCCCCcc.',
+  'GGGGGGGGG',
+  '.DDDDDDD.',
+], { W: '#F5F5F5', S: '#999999', C: '#F2777A', c: '#C9555A', G: '#E6E6E6', D: '#555555' }, true);
+const RING = sprite([
+  '......WWWWWWWW......',
+  '....WWWWWWWWWWWW....',
+  '..WWWWGGGGGGGGWWWW..',
+  '.WWWGG........GGWWW.',
+  '.WWG............GWW.',
+  'WWG..............GWW',
+  'WW................WW',
+  'WW................WW',
+  '.WW..............WW.',
+  '.WWW............WWW.',
+  '..WWWW........WWWW..',
+  '....WWWWWWWWWWWW....',
+  '......WWWWWWWW......',
+  '....SSSSSSSSSSSS....',
+], { W: '#E6E6E6', G: '#A7BECB', S: '#555555' }, true);
+const PLATE = sprite([
+  '...WWWWWWW...',
+  '.WWEEEEEEEWW.',
+  'WEEEEEEEEEEEW',
+  '.WWWWWWWWWWW.',
+  '...DDDDDDD...',
+], { W: '#E6E6E6', E: '#F5F5F5', D: '#999999' });
+const EDGE = [[0, 57.5], [14.6, 38.75], [36, 97.5], [46.4, 38.75], [60.5, 83.75], [72, 38.75], [87.1, 83.75], [100, 2.5]];
+const EDGE_PX = (() => { const S = 0.733, out = []; let seed = 13; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const yAt = (x) => { for (let i = 0; i < EDGE.length - 1; i++) { const [x0, y0] = EDGE[i], [x1, y1] = EDGE[i + 1]; if (x <= x1) return y0 + (y1 - y0) * (x - x0) / (x1 - x0); } return 2.5; };
+  const up = [0.1], down = [0.06];
+  for (let c = 0; c * S < 100; c++) { const xv = c * S, y = yAt(xv);
+    up.forEach((p, k) => { if (r() < p) out.push({ x: xv + 'vw', y: `calc(${y}% - ${(k + 1) * S}vw)`, c: '#A7BECB' }); });
+    down.forEach((p, k) => { if (r() < p) out.push({ x: xv + 'vw', y: `calc(${y}% + ${k * S}vw)`, c: '#000' }); });
+  }
+  return out; })();
+const SPARK = sprite(['..W..', '..W..', 'WW.WW', '..W..', '..W..'], { W: '#F5F5F5' }, true);
+const DOT = sprite(['W'], { W: '#F5F5F5' }, true);
+const DOT2 = sprite(['W'], { W: '#A7BECB' }, true);
+const SPARK_P = sprite(['..W..', '..W..', 'WW.WW', '..W..', '..W..'], { W: '#F2777A' }, true);
+const SPARK_Y = sprite(['.W.', 'W.W', '.W.'], { W: '#E8DDB5' }, true);
+const STARS = [[-14, 4, SPARK], [104, -2, SPARK_P], [-22, 22, SPARK_Y], [112, 18, SPARK], [88, -10, SPARK_Y], [6, -8, SPARK_P], [-10, 40, DOT], [108, 36, DOT2]]
+  .map(([x, y, sp], i) => ({ x: x + '%', y: y + '%', ...sp, anim: `hkspark ${(1.1 + (i % 3) * 0.25).toFixed(2)}s steps(6) ${(i * 0.09).toFixed(2)}s infinite` }));
+function icon(rows, c) { const s = sprite(rows, { W: c }, true); const n = rows[0].length, m = rows.length; return { ...s, w: `calc(${n} * calc(var(--u, 1vw) * 0.38))`, h: `calc(${m} * calc(var(--u, 1vw) * 0.38))` }; }
+const ICONS = {
+  'Game': icon(['.......', '..WWW..', '.WWWWW.', 'WW.W.WW', 'WWWWWWW', 'WWWWWWW', 'W.W.W.W'], '#63A6C1'),
+  'Installation': icon(['...W...', '...W...', 'WWWWWWW', '.WWWWW.', '.WWWWW.', '.WW.WW.', 'WW...WW'], '#F5F5F5'),
+  'VR / MR': icon(['.......', 'WWWWWWW', 'WWWWWWW', 'W..W..W', 'WWWWWWW', 'WWW.WWW', '.......'], '#F5F5F5'),
+  'Art': icon(['.......', '.WW.WW.', 'WWWWWWW', 'WWWWWWW', '.WWWWW.', '..WWW..', '...W...'], '#F2777A'),
+};
+const DOTS = ' . '.repeat(160);
+
+class Component extends DCLogic {
+  state = { filter: 'All', mode: 'idle', served: null, rolling: null, order: 41, ring: 0 };
+  trackRef = React.createRef(); plateTrackRef = React.createRef(); heroRef = React.createRef(); beltRef = React.createRef(); ticketRef = React.createRef(); dialogRef = React.createRef(); tabsRef = React.createRef(); titleRef = React.createRef();
+  offset = 0.5; anim = null;
+
+  buildCrt() {
+    if (document.getElementById('hkcrt')) return;
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), im = g.createImageData(256, 256), k = 0.03, sc = 0.1;
+    for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) { const nx = x / 127.5 - 1, ny = y / 127.5 - 1, r2 = nx * nx + ny * ny, i = (y * 256 + x) * 4;
+      im.data[i] = Math.round((0.5 + (nx * k * r2 / 2) / sc) * 255); im.data[i + 1] = Math.round((0.5 + (ny * k * r2 / 2) / sc) * 255); im.data[i + 2] = 0; im.data[i + 3] = 255; }
+    g.putImageData(im, 0, 0);
+    const ab = 0.0011, d = document.createElement('div');
+    d.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute"><filter id="hkcrt" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+      <feImage href="${c.toDataURL()}" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="${sc}" xChannelSelector="R" yChannelSelector="G" result="warp"/>
+      <feColorMatrix in="warp" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset id="hkcrt-r" in="r" dx="${ab}" result="r2"/>
+      <feColorMatrix in="warp" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>
+      <feColorMatrix in="warp" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset id="hkcrt-b" in="b" dx="-${ab}" result="b2"/>
+      <feBlend in="r2" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen" result="rgb"/>
+      <feGaussianBlur id="hkcrt-blur" in="rgb" stdDeviation="0.002 0.004" result="blur"/>
+      <feComponentTransfer in="blur" result="glow"><feFuncR type="linear" slope="0.35"/><feFuncG type="linear" slope="0.35"/><feFuncB type="linear" slope="0.35"/></feComponentTransfer>
+      <feBlend in="rgb" in2="glow" mode="screen"/></filter>
+      <filter id="hkcrt2" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="1" result="r2"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="-1" result="b2"/>
+      <feBlend in="r2" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter>
+      <filter id="hkcrt3" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="1" result="r2"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="-1" result="b2"/>
+      <feBlend in="r2" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen" result="rgb"/>
+      <feGaussianBlur in="rgb" stdDeviation="1.5" result="blur"/>
+      <feComponentTransfer in="blur" result="glow"><feFuncR type="linear" slope="0.35"/><feFuncG type="linear" slope="0.35"/><feFuncB type="linear" slope="0.35"/></feComponentTransfer>
+      <feBlend in="rgb" in2="glow" mode="screen"/></filter></svg>`;
+    d.firstElementChild.id = 'hkcrt-svg'; document.body.appendChild(d.firstElementChild);
+    this.sizeCrt();
+  }
+  sizeCrt() {
+    const h = this.heroRef.current; if (!h) return; const W = h.offsetWidth || 1, H = h.offsetHeight || 1;
+    document.getElementById('hkcrt-r')?.setAttribute('dx', String(1 / W));
+    document.getElementById('hkcrt-b')?.setAttribute('dx', String(-1 / W));
+    document.getElementById('hkcrt-blur')?.setAttribute('stdDeviation', `${1.5 / W} ${1.5 / H}`);
+  }
+  roleRef = React.createRef(); bubbleRef = React.createRef(); heroVisible = true;
+  componentDidUpdate() { this.kickVideos(); this.observe(); if (this.bubbleRef.current && this.bubbleRef.current.textContent !== (this.bubbleStr || '')) this.bubbleRef.current.textContent = this.bubbleStr || ''; }
+  sfx = (kind, retry) => {
+    if (this.state.muted ?? localStorage.getItem('hk-muted') === '1') return;
+    try {
+      if (this.actx && this.actx.state === 'closed') { this.actx = null; this.out = null; }
+      const ctx = this.actx || (this.actx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }));
+      if (ctx.state !== 'running') { if (!retry) ctx.resume().then(() => this.sfx(kind, true)).catch(() => {}); return; }
+      if (!this.out) {
+        const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.knee.value = 6; comp.ratio.value = 8; comp.attack.value = 0.002; comp.release.value = 0.1;
+        this.out = ctx.createGain(); this.out.gain.value = 0.9; this.out.connect(comp); comp.connect(ctx.destination);
+      }
+      const t = ctx.currentTime, j = kind === 'ding' ? 1 : 1 + (Math.random() - 0.5) * 0.06;
+      const LV = { square: 0.035, triangle: 0.075, sine: 0.085 };
+      const tone = (f, at, dur, type = 'square', f2, mul = 1) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type; o.frequency.setValueAtTime(f * j, t + at);
+        if (f2) o.frequency.exponentialRampToValueAtTime(f2 * j, t + at + dur);
+        const v = LV[type] * mul * Math.min(1, Math.sqrt(1000 / f));
+        g.gain.setValueAtTime(0.0001, t + at); g.gain.linearRampToValueAtTime(v, t + at + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + at + dur);
+        o.connect(g); g.connect(this.out); o.start(t + at); o.stop(t + at + dur + 0.02);
+      };
+      if (kind === 'ding') { tone(1568, 0, 1.1, 'triangle'); tone(3136, 0, 0.8, 'sine', null, 0.6); }
+      else if (kind === 'beep') { tone(880, 0, 0.06); tone(1175, 0.06, 0.07); }
+      else if (kind === 'select') { tone(1047, 0, 0.06); tone(1568, 0.06, 0.12); }
+      else if (kind === 'cursorUp') tone(660, 0, 0.06, 'square', 990);
+      else if (kind === 'cursorDown') tone(990, 0, 0.06, 'square', 660);
+      else if (kind === 'tab') { tone(784, 0, 0.04); tone(1175, 0.04, 0.07); }
+      else if (kind === 'link') { tone(988, 0, 0.05); tone(1319, 0.05, 0.05); tone(1976, 0.1, 0.14, 'triangle'); }
+      else if (kind === 'fanfare') {
+        [[0, .06, 784], [.06, .06, 1047], [.12, .06, 1319], [.18, .1, 1568], [.3, .06, 1319], [.36, .1, 1568], [.48, .06, 1760], [.54, .32, 2093]].forEach(([at, d, f]) => tone(f, at, d));
+        tone(2637, .54, .32, 'triangle', null, 0.4);
+      }
+      else if (kind === 'hover') tone(2200, 0, 0.02, 'triangle', null, 0.5);
+      else tone(1400, 0, 0.045, 'square', 600);
+    } catch (e) {}
+  };
+  toggleMute = () => { const m = !(this.state.muted ?? localStorage.getItem('hk-muted') === '1'); localStorage.setItem('hk-muted', m ? '1' : '0'); this.setState({ muted: m }); if (!m) this.sfx('beep'); };
+  poke = () => {
+    if (!this.state.entered || this.state.mode === 'rolling') return;
+    this.sfx('beep');
+    const R = ['Hey! I’m cooking here!', 'That tickles!', 'Ring the bell, not me!', 'Hands off the chef!', 'Shark bites... just kidding.', 'Order something!'];
+    let i; do { i = Math.floor(Math.random() * R.length); } while (i === this.lastPoke && R.length > 1); this.lastPoke = i;
+    clearTimeout(this.pokeT);
+    this.setState(st => ({ poking: true, poke: (st.poke || 0) + 1 }));
+    this.pokeT = setTimeout(() => this.setState({ poking: false }), 900);
+    if (this.state.mode === 'idle') this.bubPoke?.(R[i]);
+  };
+  kickVideos() { requestAnimationFrame(() => document.querySelectorAll('video[data-loop]').forEach(v => {
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true; v.setAttribute('loop', ''); v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    if (!v.dataset.hooked) { v.dataset.hooked = '1'; v.addEventListener('ended', () => { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+      v.addEventListener('pause', () => { if (!document.hidden && v.currentTime > 0) setTimeout(() => { if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }, 200); }); }
+    if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } })); }
+  componentDidMount() {
+    try { if (localStorage.getItem('hk-back') === '1') { localStorage.removeItem('hk-back'); const y = +localStorage.getItem('hk-scroll') || 0; if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; const go = () => { window.scrollTo(0, y); const se = document.scrollingElement; if (se) se.scrollTop = y; }; [0, 120, 400, 900, 1600].forEach(t => setTimeout(go, t)); } } catch (e) {}
+    this.kickVideos(); setTimeout(() => this.kickVideos(), 600); setTimeout(() => this.kickVideos(), 2000);
+    this.onAnyClick = (e) => {
+      const el = e.target.closest?.('button, a, [data-sfx]');
+      if (!el || /Ring the bell|Toggle sound/.test(el.getAttribute('aria-label') || '')) return;
+      const l = el.getAttribute('aria-label') || '';
+      this.sfx(el.getAttribute('data-sfx') || (/Previous/.test(l) ? 'cursorDown' : /Next/.test(l) ? 'cursorUp' : el.tagName === 'A' ? 'link' : 'click'));
+    };
+    this.onAnyHover = (e) => {
+      const el = e.target.closest?.('[data-sfx-hover]');
+      if (!el || el === this.lastHover || matchMedia('(hover: none)').matches) return;
+      this.lastHover = el;
+      const now = performance.now(); if (now - (this.hoverAt || 0) < 60) return; this.hoverAt = now;
+      if (this.actx) this.sfx('hover');
+    };
+    this.onAnyOut = (e) => { if (!e.relatedTarget?.closest?.('[data-sfx-hover]')) this.lastHover = null; };
+    this.warmAudio = () => {
+      if (this.state.muted ?? localStorage.getItem('hk-muted') === '1') return;
+      try { if (!this.actx) this.actx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }); if (this.actx.state === 'suspended') this.actx.resume(); } catch (e) {}
+    };
+    ['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, this.warmAudio, { capture: true, passive: true }));
+    document.addEventListener('click', this.onAnyClick, true);
+    this.onShow = () => { if (this.actx && this.actx.state !== 'running' && this.actx.state !== 'closed') this.actx.resume().catch(() => {}); };
+    addEventListener('pageshow', this.onShow); document.addEventListener('visibilitychange', this.onShow);
+    document.addEventListener('mouseover', this.onAnyHover, true);
+    document.addEventListener('mouseout', this.onAnyOut, true);
+    { const TAG = 'I cook up playful interactions between people, technology, and the physical world.'; let first = true;
+      const L = [TAG, 'Fresh dishes coming up!', 'Ring the bell, I dare you.', 'Today’s special: pixels.', 'Chef’s choice? Ring it!', 'Careful, hot plate!', 'Hungry for ideas?', '*hums a kitchen tune*'];
+      let li = -1, ci = 0, phase = 'wait', t = 16, sKey = null, sTxt = '', sDelay = 0;
+      this.bubbleT = setInterval(() => {
+        if (!this.heroVisible) return;
+        if (false) {
+          const key = this.state.served + ':' + this.state.order;
+          if (sKey !== key) { sKey = key; sTxt = WORKS[this.state.served]?.why || ''; ci = 0; sDelay = 16; this.bubbleStr = ''; if (this.state.bubbleOn) this.setState({ bubbleOn: false }); return; }
+          if (sDelay > 0) { if (--sDelay === 0) this.setState({ bubbleOn: true }); return; }
+          if (ci < sTxt.length) { ci++; this.bubbleStr = sTxt.slice(0, ci); if (this.bubbleRef.current) this.bubbleRef.current.textContent = this.bubbleStr; }
+          return;
+        }
+        sKey = null;
+        if (this.state.mode !== 'idle') { if (this.state.bubbleOn) this.setState({ bubbleOn: false }); phase = 'wait'; t = 30; return; }
+        if (phase === 'wait') { if (--t <= 0) { let n; if (first) { n = 0; first = false; } else { do { n = Math.floor(Math.random() * L.length); } while (n === li && L.length > 1); } li = n; ci = 0; phase = 'type'; this.bubbleStr = ''; this.setState({ bubbleOn: true }); } }
+        else if (phase === 'type') { ci = Math.min(L[li].length, ci + 2); this.bubbleStr = L[li].slice(0, ci); if (this.bubbleRef.current) this.bubbleRef.current.textContent = this.bubbleStr; if (ci >= L[li].length) { phase = 'hold'; t = L[li] === TAG ? 260 : 90; } }
+        else if (phase === 'hold') { if (--t <= 0) { phase = 'wait'; t = 120 + Math.floor(Math.random() * 80); this.setState({ bubbleOn: false }); } }
+      }, 50);
+      this.bubPoke = (txt) => { phase = 'hold'; t = 60; this.bubbleStr = txt; this.setState({ bubbleOn: true }, () => { if (this.bubbleRef.current) this.bubbleRef.current.textContent = txt; }); }; }
+    this.enterT = setTimeout(() => this.setState({ entered: true }), 1250);
+    this.buildCrt();
+    this.last = performance.now();
+    const tick = (t) => {
+      const dt = Math.min(0.05, (t - this.last) / 1000); this.last = t;
+      this.raf = requestAnimationFrame(tick);
+      if (!this.heroVisible && !this.anim) return;
+      const el = this.trackRef.current, el2 = this.plateTrackRef.current, hero = this.heroRef.current, belt = this.beltRef.current;
+      if (!this.geo && el && hero && belt) this.geo = { slot: el.firstElementChild?.offsetWidth || 300, hw: (belt.offsetParent || hero).clientWidth, bl: belt.offsetLeft };
+      const g = this.geo || { slot: 300, hw: 0, bl: 0 }, slot = g.slot;
+      if (this.anim) {
+        const a = this.anim, k = Math.min(1, (t - a.t0) / a.dur), e = 1 - Math.pow(1 - k, 4);
+        this.offset = a.from + (a.to - a.from) * e;
+        const idx = mod(Math.round(this.offset), N);
+        if (idx !== this.state.rolling) this.setState({ rolling: idx });
+        if (k >= 1) { this.anim = null; this.sfx('fanfare'); this.setState({ mode: 'served', served: a.idx }, () => this.printTicket());
+          clearTimeout(this.resumeT); this.resumeT = setTimeout(() => { if (this.state.mode === 'served' && !this.anim) this.setState({ mode: 'idle', served: null }); }, (this.props.spotlightSec ?? 10) * 1000); }
+      } else if (this.state.mode === 'idle') {
+        this.offset += ((this.props.beltSpeed ?? 36) / slot) * dt;
+      }
+            if (el && belt && hero) { const raw = g.hw / 2 - g.bl - ((N + mod(this.offset, N)) * slot + slot / 2); const tf = `translateX(${Math.round(raw)}px)`; el.style.transform = tf; if (el2) el2.style.transform = tf; }
+    };
+    this.raf = requestAnimationFrame(tick);
+    { const R = ['Casey Hanyu Zhang', 'a Creative Technologist', 'an Artist', 'a Game Designer']; let ri = 0, ci = 0, del = false, hold = 0;
+      this.roleT = setInterval(() => { if (!this.heroVisible) return; if ((this.props.roleLayout ?? 'typewriter') !== 'typewriter') return; if (hold > 0) { hold--; return; }
+        const w = R[ri]; if (!del) { ci++; if (ci >= w.length) { del = true; hold = ri === 0 ? 55 : 28; } } else { ci -= 3; if (ci <= 0) { ci = 0; del = false; ri = (ri + 1) % R.length; hold = 4; } }
+        if (this.roleRef.current) this.roleRef.current.textContent = w.slice(0, ci); }, 40); }
+    this.onKey = (e) => { if (e.code === 'Space' && window.scrollY < 400 && !/INPUT|TEXTAREA|BUTTON/.test(e.target.tagName)) { e.preventDefault(); this.ring(); } };
+    this.mq = matchMedia('(max-width: 700px)');
+    this.applyMobile = () => { const m = this.mq.matches || /[?&]mobile=1/.test(location.search); document.documentElement.style.setProperty('--u', m ? '1.6cqw' : 'min(1vw, 13px, 1.25vh)'); document.documentElement.style.setProperty('--sb', (innerWidth - document.documentElement.clientWidth) + 'px'); this.geo = null; if (m !== this.state.mobile) this.setState({ mobile: m }, () => { this.geo = null; this.measureTabs(); this.sizeCrt(); }); };
+    this.applyMobile(); this.mq.addEventListener('change', this.applyMobile);
+    window.addEventListener('keydown', this.onKey); this.onResize = () => { document.documentElement.style.setProperty('--sb', (innerWidth - document.documentElement.clientWidth) + 'px'); this.geo = null; this.measureTabs(); this.sizeCrt(); };
+    this.heroIO = new IntersectionObserver(([en]) => { this.heroVisible = en.isIntersecting; this.last = performance.now(); });
+    if (this.heroRef.current) this.heroIO.observe(this.heroRef.current); window.addEventListener('resize', this.onResize); setTimeout(() => this.measureTabs(), 300); this.measureTabs();
+    this.titleRef.current?.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 900, easing: 'steps(15)' });
+    this.io = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      this.io.unobserve(en.target);
+      en.target.animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.22,.8,.3,1)', fill: 'backwards' });
+    }), { threshold: 0.2 });
+    this.observe();
+  }
+  measureTabs() {
+    const c = this.tabsRef.current; if (!c) return;
+    const btns = c.querySelectorAll('button'), i = ['All', ...CATS].indexOf(this.state.filter), b = btns[i]; if (!b) return;
+    const s = { left: b.offsetLeft + 'px', top: b.offsetTop + 'px', width: b.offsetWidth + 'px', height: b.offsetHeight + 'px' }, o = this.state.sl || {};
+    if (s.left !== o.left || s.top !== o.top || s.width !== o.width || s.height !== o.height) this.setState({ sl: s });
+  }
+  pickFilter(c) {
+    this.setState({ filter: c }, () => {
+      document.querySelectorAll('#menu [data-reveal]').forEach((el, i) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1, delay: i * 70, fill: 'backwards' }));
+      clearInterval(this.typeT); this.setState({ typeN: 0 });
+      this.typeT = setInterval(() => this.setState(s => { if (s.typeN >= c.length) { clearInterval(this.typeT); return null; } return { typeN: s.typeN + 1 }; }), 35);
+    });
+  }
+  componentWillUnmount() { document.removeEventListener('click', this.onAnyClick, true); ['pointerdown', 'keydown', 'touchstart'].forEach(ev => document.removeEventListener(ev, this.warmAudio, true)); document.removeEventListener('mouseover', this.onAnyHover, true); document.removeEventListener('mouseout', this.onAnyOut, true); this.heroIO?.disconnect(); clearTimeout(this.pokeT); clearInterval(this.bubbleT); clearTimeout(this.enterT); clearInterval(this.roleT); clearTimeout(this.resumeT); cancelAnimationFrame(this.raf); this.io?.disconnect(); window.removeEventListener('keydown', this.onKey); window.removeEventListener('resize', this.onResize); }
+  observe() { if (!this.io) return; document.querySelectorAll('[data-reveal]:not([data-obs])').forEach(el => { el.setAttribute('data-obs', '1'); this.io.observe(el); }); }
+  printTicket() { this.dialogRef.current?.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 360, easing: 'steps(4)' }); this.ticketRef.current?.animate([{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 480, easing: 'steps(6)' }); }
+
+  goTo(idx, loops, dur) {
+    const o = this.offset;
+    this.anim = { from: o, to: o + mod(idx - o, N) + loops * N, t0: performance.now(), dur, idx };
+    this.setState(s => ({ mode: 'rolling', served: null, order: s.order + 1 }));
+  }
+  ring = () => {
+    if (this.anim) return;
+    this.sfx('ding');
+    clearTimeout(this.resumeT);
+    [0, 80, 160, 240, 320].forEach(ms => setTimeout(() => this.setState(s => ({ ring: s.ring + 1 })), ms));
+    setTimeout(() => this.setState({ ring: 0 }), 420);
+    let idx = Math.floor(Math.random() * N);
+    if (idx === this.state.served) idx = (idx + 1 + Math.floor(Math.random() * (N - 1))) % N;
+    this.goTo(idx, 2, 3400);
+  };
+  pick(i) { if (!this.anim) this.goTo(i, 0, 900); }
+  scrollToDish(id) {
+    this.setState({ filter: 'All' }, () => {
+      const el = document.getElementById('dish-' + id);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 200, behavior: 'smooth' });
+    });
+  }
+
+  renderVals() {
+    const { filter, mode, served, rolling, order, ring } = this.state;
+    const no = (w) => String(WORKS.indexOf(w) + 1).padStart(2, '0');
+    const deco = (w) => ({ ...w, dW: w.dish ? `calc(19 * ${SPRITE_U})` : '100%', dH: w.dish ? `calc(18 * ${SPRITE_U})` : '100%', img: !!(w.dish || w.img), noImg: !(w.dish || w.img), bgImg: (w.dish || w.img) ? `url(${w.dish || w.img})` : 'none', no: no(w) });
+    const beltItems = [];
+    for (let c = 0; c < COPIES; c++) WORKS.forEach((w, i) => beltItems.push({ ...deco(w), onPick: () => this.pick(i) }));
+    const shown = filter === 'All' ? ALL : ALL.filter(w => w.cats.includes(filter));
+    const cur = mode === 'served' ? WORKS[served] : mode === 'rolling' ? WORKS[rolling ?? 0] : null;
+    const thumb = (size, cap, ratio) => { const mode = this.props.menuPlate ?? 'none'; const plate = mode === 'plate', platter = mode === 'platter'; const c = '6px'; return { w: `min(${size}px, 100%)`, imgW: plate ? '84%' : '100%', ar: plate ? '2 / 1' : `1 / ${ratio}`, plate, tray: mode === 'tray', shadow: mode === 'tray' || platter, shW: platter ? '88%' : '76%', shM: platter ? '0' : '0', surf: platter ? '#F5F5F5' : 'transparent', rim: platter ? '6px solid #D4D4D4' : '0 solid transparent', pad: platter ? '3%' : '0', clip: platter ? `polygon(${c} 0, calc(100% - ${c}) 0, calc(100% - ${c}) ${c}, 100% ${c}, 100% calc(100% - ${c}), calc(100% - ${c}) calc(100% - ${c}), calc(100% - ${c}) 100%, ${c} 100%, ${c} calc(100% - ${c}), 0 calc(100% - ${c}), 0 ${c}, ${c} ${c})` : 'none' }; };
+    const thBig = thumb(this.props.menuImgSize ?? 640, '100%', 0.5), thSmall = thumb(this.props.menuSmallSize ?? 320, '100%', 0.5);
+    const menuList = [...shown.filter(w => FEATURED.includes(w.id)).sort((a, b) => FEATURED.indexOf(a.id) - FEATURED.indexOf(b.id)), ...shown.filter(w => !FEATURED.includes(w.id))];
+    return {
+      scanFull: ['crt', 'all'].includes(this.props.decor ?? 'all') && (this.props.scanlines ?? 'full') === 'full', scanHero: ['crt', 'all'].includes(this.props.decor ?? 'all') && this.props.scanlines === 'hero',
+      roleInline: this.props.roleLayout === 'inline', roleRight: this.props.roleLayout === 'right', roleType: (this.props.roleLayout ?? 'typewriter') === 'typewriter', roleTags: this.props.roleLayout === 'tags', lantern: LANTERN, decorKitchen: ['kitchen', 'all'].includes(this.props.decor ?? 'all'), decorCrt: ['crt', 'all'].includes(this.props.decor ?? 'all'), crtFilter2: ['crt', 'all'].includes(this.props.decor ?? 'all') ? 'url(#hkcrt2)' : 'none', crtFilter: ['crt', 'all'].includes(this.props.decor ?? 'all') ? ((this.props.crtCurve ?? false) ? 'url(#hkcrt)' : 'url(#hkcrt3)') : 'none',
+      sharkAnim: !this.state.entered ? 'hkenter 1.2s steps(14) 1 both' : this.state.poking ? (this.state.poke % 2 ? 'hkpokeA 0.5s steps(5) 1' : 'hkpokeB 0.5s steps(5) 1') : mode === 'served' ? 'hkhop 0.8s steps(8) 1' : mode === 'rolling' ? 'hkbreathe 0.5s steps(2) infinite' : 'hkbreathe 1.8s steps(2) infinite',
+      dither: DITHER, tailH: `calc(7 * ${SPRITE_U})`, tableSmooth: this.props.tableGradient === 'bands', tableBlue: (this.props.tableGradient ?? 'bands-blue') === 'bands-blue', tableDither: this.props.tableGradient === 'dither', dots: DOTS, edgePx: (this.props.edgeDots ?? false) ? EDGE_PX : [], stars: STARS, shark: SHARK, bell: BELL, plate: PLATE,
+      beltRef: this.beltRef, trackRef: this.trackRef, plateTrackRef: this.plateTrackRef, heroRef: this.heroRef, plateRing: RING, ticketRef: this.ticketRef, titleRef: this.titleRef,
+      beltItems,
+      showSpotlight: (this.props.showSpotlight ?? true) && mode === 'served',
+      dialogRef: this.dialogRef, dishCount: String(ALL.length).padStart(2, '0'), ring: this.ring, prompt: mode === 'idle' ? 'Press the bell to get a random dish' : mode === 'rolling' ? 'The chef is choosing...' : 'Served! Ring again for another',
+      bellT: ring ? (ring % 2 ? 'translateX(-6px) rotate(-6deg)' : 'translateX(6px) rotate(6deg)') : 'none',
+      markL: ring % 2 ? '((' : '(', markR: ring % 2 ? '))' : ')', markOpacity: ring ? 1 : this.state.bellHover ? 0.45 : 0,
+      bellIn: () => this.setState({ bellHover: true }), bellOut: () => this.setState({ bellHover: false }),
+      bellAnim: this.state.bellHover && !ring ? 'hkwiggle 0.6s steps(2) infinite' : 'none',
+      orderNo: String(order).padStart(4, '0'),
+      ticketStatus: mode === 'idle' ? 'Waiting' : mode === 'rolling' ? 'Rolling' : 'Served',
+      statusColor: mode === 'served' ? '#F2777A' : '#A7BECB',
+      ticketTitle: cur ? cur.title : '_ _ _ _ _', ticketNote: cur ? cur.why : '',
+      ticketMeta: cur ? `${cur.type} · ${cur.year}` : `${N} dishes on the belt`,
+      isServed: mode === 'served', showStars: mode === 'served' || !!this.state.poking, pokeShark: this.poke, bubbleIdle: true, tagMobile: !!this.state.mobile && mode !== 'served', tkTf: this.state.mobile && mode !== 'served' ? 'translateY(calc(-50% + 0.575em))' : 'none', showBubble: mode === 'idle' && !!this.state.bubbleOn && !!this.state.entered && !this.state.mobile, bubbleRef: this.bubbleRef, roleRef: this.roleRef, notServed: mode !== 'served' || (this.props.orderCard ?? 'card') === 'card', servedInline: mode === 'served' && this.props.orderCard === 'inline', servedCard: mode === 'served' && (this.props.orderCard ?? 'card') === 'card',
+      ringDown: (e) => { if (e.button === 0 || e.pointerType !== 'mouse') this.ring(); }, ringKey: (e) => { if (e.detail === 0) this.ring(); },
+      toggleMute: this.toggleMute, soundLabel: (this.state.muted ?? localStorage.getItem('hk-muted') === '1') ? 'Off' : 'On', ...(() => { const m = this.state.muted ?? localStorage.getItem('hk-muted') === '1'; return { soundOn: !m, soundOff: m, soundAria: m ? 'Sound off. Turn on' : 'Sound on. Mute' }; })(),
+      viewServed: () => this.scrollToDish(WORKS[served].id),
+      blogUrl: BLOG_URL,
+      stageW: this.state.mobile ? 'calc(var(--u, 1vw) * 100)' : '100%', stageML: this.state.mobile ? 'calc(50% - var(--u, 1vw) * 50)' : '0',
+      fr: this.state.mobile
+        ? { top: 'calc(50% - 50cqw + 6px)', top2: 'calc(50% - 50cqw + 14px)', t1: 'calc(var(--u, 1vw) * 20.5)', h1: 'calc(calc(var(--u, 1vw) * 39.5) + 48px)', t2: 'calc(calc(var(--u, 1vw) * 20.5) + 8px)', h2: 'calc(calc(var(--u, 1vw) * 39.5) + 40px)', r1: 'calc(50% - 50cqw + 6px)', r2: 'calc(50% - 50cqw + 14px)', l1: 'calc(50% - 50cqw + 6px)', l2: 'calc(50% - 50cqw + 14px)', lt: 'calc(var(--u, 1vw) * 20.5)', lh: 'calc(calc(var(--u, 1vw) * 39.5) + 48px)', lan1: '68%', lan2: '74%', lanD: 'none' }
+        : { top: '31%', top2: '31%', t1: 'calc(var(--u, 1vw) * 5.6)', h1: 'calc(var(--u, 1vw) * 54.4)', t2: 'calc(var(--u, 1vw) * 6.8)', h2: 'calc(var(--u, 1vw) * 53.2)', r1: '2.2%', r2: '3.2%', l1: '2.9%', l2: '4.2%', lt: 'calc(var(--u, 1vw) * 17)', lh: 'calc(var(--u, 1vw) * 43)', lan1: '80.5%', lan2: '88%', lanD: 'flex' },
+      mo: this.state.mobile
+        ? { mx: '20px', hx: '48px', title: 'calc(50% - 50cqw + 22px)', role: 'calc(50% - 50cqw + 23px)', stats: 'auto', statsL: 'calc(50% - 50cqw + 23px)', statsTop: 'calc(var(--u, 1vw) * 17.4)', bell: 'calc(50% - 50cqw + 30px)', prompt: '33%', promptMax: '47%', tabWrapRow: 'wrap', tabWrap: 'nowrap', tabOverflow: 'auto', tabJustify: 'flex-start', titleWs: 'normal', dots: 'none' }
+        : { mx: '0px', hx: '0px', title: '2.4%', role: '2.6%', stats: '2.2%', statsL: 'auto', statsTop: 'calc(var(--u, 1vw) * 1.9)', tabWrapRow: 'nowrap', bell: '9%', prompt: '19%', promptMax: '74%', tabWrap: 'wrap', tabOverflow: 'visible', tabJustify: 'space-evenly', titleWs: 'nowrap', dots: 'block' },
+      resume: () => this.setState({ mode: 'idle', served: null }),
+      mt: MENU_THEMES[this.props.menuTheme ?? 'pale'] || MENU_THEMES.pale,
+      tabs: ['All', ...CATS].map(c => { const m = MENU_THEMES[this.props.menuTheme ?? 'pale'] || MENU_THEMES.pale; const on = c === filter, n = this.state.typeN ?? 99; return { label: c, shown: on ? c.slice(0, n) + (n < c.length ? '_' : '') : c, cur: on ? '▶' : '▷', curOp: on ? 1 : 0.45, curVis: on ? 'visible' : 'hidden', curAnim: on ? 'hkblink 1s steps(1) infinite' : 'none', wink: on ? '#F2777A' : '#F5F5F5', dot: on ? '#F2777A' : '#F5F5F5', hbg: on ? '#F5F5F5' : 'transparent', hshadow: 'none', hfont: on ? "'Pixelify Sans', monospace" : "'Cascadia Mono', ui-monospace, monospace", hsize: on ? 'clamp(18px, calc(var(--u, 1vw) * 1.7), 22px)' : '19px', bevel: on ? 'inset 4px 4px 0 #b84f53' : 'inset -4px -4px 0 #8aa3b2, inset 4px 4px 0 #ffffff', press: on ? 'translateY(2px)' : 'none', bg: c === filter ? '#F2777A' : m.tab, ink: c === filter ? '#000' : m.tabInk, onClick: () => this.pickFilter(c) }; }),
+      tabFlat: this.props.tabStyle === 'flat', tabBevel: this.props.tabStyle === 'bevel', tabWindow: this.props.tabStyle === 'window', tabSelector: this.props.tabStyle === 'selector', tabHybrid: (this.props.tabStyle ?? 'hybrid') === 'hybrid',
+      prevCat: () => { const A = ['All', ...CATS]; this.pickFilter(A[mod(A.indexOf(filter) - 1, A.length)]); },
+      nextCat: () => { const A = ['All', ...CATS]; this.pickFilter(A[mod(A.indexOf(filter) + 1, A.length)]); },
+      catShown: (() => { const n = this.state.typeN ?? 99; return filter.slice(0, n) + (n < filter.length ? '_' : ''); })(),
+      catCount: `${String(shown.length).padStart(2, '0')} Dishes`, tabsRef: this.tabsRef, sl: this.state.sl || { left: '0px', top: '0px', width: '0px', height: '0px' },
+      menuItems: menuList.map((w, i) => ({ ...deco(w), img: !!(w.cover || w.img), noImg: !(w.cover || w.img), bgImg: (w.cover || w.img) ? `url(${w.cover || w.img})` : 'none', imgSrc: w.cover || w.img || '', isVid: !!w.video, isPic: !w.video, video: w.video || '', boxAr: (FEATURED.includes(w.id) ? thBig : thSmall).ar, fit: w.cover ? 'cover' : 'contain', pos: w.pos || 'center', th: FEATURED.includes(w.id) ? thBig : thSmall, align: FEATURED.includes(w.id) ? 'flex-start' : 'center', thCls: FEATURED.includes(w.id) ? 'hk-th-big' : 'hk-th-small', colSelf: FEATURED.includes(w.id) && !this.state.mobile ? 'stretch' : 'auto', tagsMt: FEATURED.includes(w.id) && !this.state.mobile ? 'auto' : '4px', num: String(ALL.indexOf(w) + 1).padStart(3, '0'), metaLine: w.cats.join(' · '), catsList: w.cats.map(t => ({ t })), ing: w.tools ? 'Ingredients: ' + w.tools : '', hasIng: !!w.tools, star: !!AWARDS[w.id], awards: (AWARDS[w.id] || []).map(t => ({ t })), wip: !!w.wip, live: !w.wip, indent: '0%', icon: ICONS[ICON_OF[w.type]] || ICONS['Art'], anchor: 'dish-' + w.id, href: w.wip ? undefined : 'dish.html?id=' + w.id, cursor: this.state.hover === w.id ? '▶' : '', bob: 'none', sel: this.state.hover === w.id && (this.props.rowHover ?? 'arcade') === 'arcade', titleBg: this.state.hover === w.id && (this.props.rowHover ?? 'arcade') === 'arcade' ? '#000' : 'transparent', titleInk: this.state.hover === w.id && (this.props.rowHover ?? 'arcade') === 'arcade' ? '#F5F5F5' : 'inherit', rowBg: this.state.hover === w.id ? ({ black: '#000', soft: 'rgba(0,0,0,0.07)', none: 'transparent', arcade: 'transparent' }[this.props.rowHover ?? 'arcade'] || '#000') : 'transparent', rowInk: this.state.hover === w.id && (this.props.rowHover ?? 'arcade') === 'black' ? '#F5F5F5' : (MENU_THEMES[this.props.menuTheme ?? 'pale'] || MENU_THEMES.pale).ink, metaInk: this.state.hover === w.id && (this.props.rowHover ?? 'arcade') === 'black' ? '#A7BECB' : ({ dark: '#A7BECB', pale: '#4A5560' }[this.props.menuTheme ?? 'pale'] || '#16031A'), pick: () => { try { localStorage.setItem('hk-dish', String(w.id)); localStorage.setItem('hk-scroll', String(window.scrollY || (document.scrollingElement && document.scrollingElement.scrollTop) || 0)); } catch (e) {} }, enter: () => this.setState({ hover: w.id }), leave: () => this.setState({ hover: null }) })),
+    };
+  }
+}
+</script>
+</body>
+</html>

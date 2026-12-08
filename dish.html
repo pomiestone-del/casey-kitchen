@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Casey's Kitchen</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Martian+Mono:wght@300;400&family=Cascadia+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html, body { cursor: url('assets/cursor-fork3.png') 3 3, auto; }
+a, button, label, select, summary, input[type=range], [data-sfx], [role=button], [style*='cursor:pointer'], [style*='cursor: pointer'] { cursor: url('assets/cursor-knife3.png') 3 3, pointer !important; }
+html,body{margin:0;background:#000;}
+*{box-sizing:border-box;}
+a{color:inherit;}
+a:hover{color:#F2777A;}
+@keyframes hkblink{0%,49%{opacity:1}50%,100%{opacity:0}}
+</style>
+</helmet>
+
+
+<sc-if value="{{ isA }}" hint-placeholder-val="{{ true }}">
+<div id="1a" data-screen-label="1a Spread" style="min-height:100vh; background:#000; color:#F5F5F5; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42;">
+  <nav style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 24px; padding:22px 7%; font-size:20px; letter-spacing:0.06em;">
+    <a href="{{ w.backHref }}" onClick="{{ backClick }}" style="text-decoration:none;">◀ Back to Menu</a>
+    <span style="color:#A7BECB;">Casey’s Kitchen</span>
+    <span style="color:#A7BECB;">Dish {{ w.num }} / {{ total }}</span>
+  </nav>
+  <header style="padding:clamp(32px, 6vw, 88px) 7% clamp(28px, 4vw, 56px);">
+    <div style="font-size:20px; letter-spacing:0.08em; color:#A7BECB;">■{{ w.num }} · {{ w.typeU }} · {{ w.year }}</div>
+    <h1 style="margin:14px 0 0; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-weight:400; font-size:clamp(52px, 9vw, 140px); line-height:0.95; text-wrap:balance;">{{ w.title }}</h1>
+    <p style="margin:22px 0 0; font-size:clamp(22px, 2.2vw, 30px); line-height:1.3; max-width:36ch;">{{ w.desc }}</p>
+  </header>
+  <div style="margin:0 7%; aspect-ratio:16/9; background:#A7BECB; position:relative; overflow:hidden;">
+    <sc-if value="{{ w.img }}" hint-placeholder-val="{{ false }}">
+      <div role="img" aria-label="{{ w.title }}" style="position:absolute; inset:6%; background-image:{{ w.bgImg }}; background-size:contain; background-repeat:no-repeat; background-position:center;"></div>
+    </sc-if>
+    <sc-if value="{{ w.noImg }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute; inset:0; background:repeating-linear-gradient(135deg, #BADAE3 0 10px, #A7BECB 10px 20px); display:flex; align-items:center; justify-content:center; color:#000; font-size:22px; letter-spacing:0.08em;">Key image / video</div>
+    </sc-if>
+  </div>
+  <section style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap:48px 7vw; padding:clamp(48px, 6vw, 96px) 7%;">
+    <div style="display:flex; flex-direction:column; gap:12px; font-size:20px;">
+      <sc-for list="{{ w.meta }}" as="m" hint-placeholder-count="4">
+        <div style="display:flex; gap:10px;"><span style="color:#A7BECB;">{{ m.k }}</span><span style="flex:1; overflow:hidden; white-space:nowrap; color:#A7BECB; opacity:0.5;">{{ dots }}</span><span style="text-align:right;">{{ m.v }}</span></div>
+      </sc-for>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;">
+        <sc-for list="{{ w.links }}" as="l" hint-placeholder-count="2">
+          <a href="{{ l.href }}" style="background:#F5F5F5; color:#000; padding:6px 14px; text-decoration:none; font-size:20px;" style-hover="background:#F2777A; color:#000;">{{ l.label }} →</a>
+        </sc-for>
+      </div>
+    </div>
+    <div style="font-size:clamp(20px, 1.8vw, 24px); line-height:1.45; max-width:58ch;">
+      <div style="font-size:18px; letter-spacing:0.08em; color:#A7BECB; margin-bottom:12px;">About This Dish</div>
+      <sc-for list="{{ w.body }}" as="p" hint-placeholder-count="2">
+        <p style="margin:0 0 1em; text-wrap:pretty; color:{{ p.ink }};">{{ p.t }}</p>
+      </sc-for>
+    </div>
+  </section>
+  <section style="padding:0 7% clamp(48px, 6vw, 96px);">
+    <div style="font-size:18px; letter-spacing:0.08em; color:#A7BECB; margin-bottom:16px;">Process</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:16px;">
+      <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="4">
+        <div style="aspect-ratio:4/3; background:repeating-linear-gradient(135deg, #1a1a1a 0 8px, #111 8px 16px); outline:1px solid #333; display:flex; align-items:flex-end; padding:10px 12px; font-size:17px; color:#A7BECB;">{{ g.label }}</div>
+      </sc-for>
+    </div>
+  </section>
+    <sc-if value="{{ hasSet }}" hint-placeholder-val="{{ false }}">
+    <section style="padding:0 7% clamp(48px, 6vw, 96px); font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42;">
+      <div style="filter:drop-shadow(0 6px 14px rgba(0,0,0,0.35));">
+        <div aria-hidden="true" style="height:9px; background:conic-gradient(from 135deg at 50% 0%, #F5F5F5 90deg, transparent 0) 0 0 / 18px 100% repeat-x;"></div>
+        <div style="background:#F5F5F5; color:#1A1A1A; padding:10px 0 6px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 16px; padding:6px 22px 12px; font-size:17px; letter-spacing:0.04em; color:#555;"><span>Set Menu · {{ set.course }}</span><span>{{ set.pos }} / {{ set.count }}</span></div>
+        <div style="margin:0 22px; border-top:2px dashed #BDBDBD;"></div>
+        <div style="padding:16px 22px 10px; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 20px;">
+          <span style="font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(26px, 2.4vw, 36px); line-height:1; color:#000;">{{ set.name }}</span>
+          <a data-sfx="link" href="{{ set.href }}" target="_blank" rel="noopener" style="font-size:18px; color:#C9454A; text-decoration:none;" style-hover="color:#000;">Full Course Site ↗</a>
+        </div>
+        <div style="display:flex; flex-direction:column; padding:4px 0 6px;">
+          <sc-for list="{{ set.items }}" as="s" hint-placeholder-count="5">
+            <a data-sfx="select" href="{{ s.href }}" onClick="{{ s.go }}" aria-current="{{ s.aria }}" style="display:flex; align-items:center; gap:14px; padding:8px 22px; font-size:19px; text-decoration:none; background:{{ s.bg }}; color:{{ s.ink }};" style-hover="background:#F2777A; color:#000;"><span style="width:1ch; color:#C9454A; visibility:{{ s.vis }}; animation:hkblink 1s steps(1) infinite;">▶</span><span style="width:8ch; flex:none; color:#777;">{{ s.wk }}</span><span style="flex:1; min-width:0;">{{ s.title }}</span><span style="flex:none; color:#777;">{{ s.tag }}</span></a>
+          </sc-for>
+        </div>
+        </div>
+        <div aria-hidden="true" style="height:9px; background:conic-gradient(from -45deg at 50% 100%, #F5F5F5 90deg, transparent 0) 0 0 / 18px 100% repeat-x;"></div>
+      </div>
+    </section>
+    </sc-if>
+  <section style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr));">
+    <a data-sfx="select" href="{{ w.prev.href }}" onClick="{{ w.prev.go }}" style="display:flex; flex-direction:column; gap:8px; padding:clamp(28px, 4vw, 56px) 7%; background:#F5F5F5; color:#000; text-decoration:none;" style-hover="background:#F2777A; color:#000;">
+      <span style="font-size:20px; letter-spacing:0.06em;">◀ Previous Dish</span>
+      <span style="font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(28px, 3.4vw, 48px); line-height:1;">{{ w.prev.title }}</span>
+    </a>
+    <a data-sfx="select" href="{{ w.next.href }}" onClick="{{ w.next.go }}" style="display:flex; flex-direction:column; align-items:flex-end; gap:8px; padding:clamp(28px, 4vw, 56px) 7%; background:#A7BECB; color:#000; text-decoration:none; text-align:right;" style-hover="background:#F2777A; color:#000;">
+      <span style="font-size:20px; letter-spacing:0.06em;">Next Dish ▶</span>
+      <span style="font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(28px, 3.4vw, 48px); line-height:1;">{{ w.next.title }}</span>
+    </a>
+  </section>
+  <footer style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding:28px 7% 48px; font-size:17px; letter-spacing:0.04em; color:#A7BECB;">
+    <span>Casey’s Kitchen · 2026</span>
+    <span>Kitchen Open <span style="animation:hkblink 1s infinite;">▌</span></span>
+  </footer>
+</div>
+</sc-if>
+
+<sc-if value="{{ isB }}" hint-placeholder-val="{{ false }}">
+<div id="1b" data-screen-label="1b Split" style="min-height:100vh; background:repeating-linear-gradient(to bottom, rgba(255,255,255,0.03) 0 1px, rgba(0,0,0,0.06) 1px 3px), #C4D8E0; background-attachment:fixed; color:#2B2B2B; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; display:flex; flex-wrap:wrap; align-items:flex-start;">
+  <aside ref="{{ asideRef }}" style="flex:{{ asideFlex }}; min-width:0; max-width:100%; position:{{ mo.pos }}; top:0; padding:28px 12px 28px clamp(20px, 2.4vw, 32px); height:{{ mo.h }}; overflow-y:{{ mo.ov }}; scrollbar-width:none; display:flex; flex-direction:column; gap:24px; background:repeating-linear-gradient(to bottom, rgba(255,255,255,0.03) 0 1px, rgba(0,0,0,0.06) 1px 3px), #C4D8E0; background-attachment:fixed; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:none;">
+    <a href="{{ w.backHref }}" onClick="{{ backClick }}" style="align-self:flex-start; background:#2B2B2B; color:#F5F5F5; border:1px solid #2B2B2B; padding:6px 12px; text-decoration:none; font-size:13px;" style-hover="background:#F2777A; border-color:#F2777A; color:#000;">◀ Menu</a>
+    <div>
+      <h1 style="margin:0; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-weight:400; font-size:clamp(30px, 2.6vw, 44px); line-height:0.95; color:#1A1A1A; text-wrap:balance;">{{ w.title }}</h1>
+      <p style="margin:14px 0 0; font-size:14px; line-height:1.55;">{{ w.desc }}</p>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:12px;">
+        <sc-for list="{{ w.awards }}" as="a" hint-placeholder-count="0">
+          <span style="font-size:12px; font-weight:600; line-height:1.3; background:#F2777A; color:#000; padding:5px 9px; max-width:100%; box-sizing:border-box; overflow-wrap:anywhere;">★ {{ a.t }}</span>
+        </sc-for>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:2px; margin-top:18px;">
+        <sc-for list="{{ w.links }}" as="l" hint-placeholder-count="2">
+          <a href="{{ l.href }}" target="_blank" rel="noopener" style="display:flex; align-items:baseline; gap:8px; padding:4px 0; color:#1A1A1A; text-decoration:none; font-size:15px; font-weight:600; line-height:1.35;" style-hover="color:#C9454A;"><span style="color:#C9454A; font-size:12px;">▶</span><span style="border-bottom:1px solid currentColor;">{{ l.label }}</span><span style="font-weight:400; opacity:0.7;">↗</span></a>
+        </sc-for>
+      </div>
+    </div>
+    <dl style="margin:0; display:flex; flex-direction:column; gap:14px;">
+      <sc-for list="{{ w.meta }}" as="m" hint-placeholder-count="4">
+        <div style="display:flex; flex-direction:column; gap:3px;"><dt style="font-size:12px; opacity:0.65;">{{ m.k }}</dt><dd style="margin:0; font-size:14px; line-height:1.45; overflow-wrap:anywhere;"><sc-for list="{{ m.vs }}" as="v" hint-placeholder-count="1"><span style="display:block;">{{ v }}</span></sc-for></dd></div>
+      </sc-for>
+    </dl>
+    <sc-if value="{{ showToc }}" hint-placeholder-val="{{ false }}">
+      <nav style="display:flex; flex-direction:column; gap:6px; font-size:14px;">
+        <span style="font-size:12px; opacity:0.65;">Contents</span>
+        <sc-for list="{{ toc }}" as="t" hint-placeholder-count="5">
+          <a data-sfx="tab" href="{{ t.href }}" style="display:flex; gap:8px; text-decoration:none; padding:2px 6px; margin-left:-6px; background:{{ t.bg }}; color:{{ t.ink }};" style-hover="background:#2B2B2B; color:#F5F5F5;"><span style="color:#F2777A; visibility:{{ t.vis }}; animation:{{ t.anim }};">▶</span><span>{{ t.label }}</span></a>
+        </sc-for>
+      </nav>
+    </sc-if>
+  </aside>
+  <main style="position:relative; margin-left:{{ mo.mainShift }}; flex:{{ mainFlex }}; min-width:0; font-family:{{ bodyFamily }}; font-size-adjust:none; background:#12181C; color:#E6E6E6; min-height:100vh; padding:clamp(48px, 7vw, 128px) clamp(28px, 6vw, 128px) 0 max(56px, clamp(28px, 6vw, 128px)); display:flex; flex-direction:column; gap:0;">
+    <div ref="{{ edgeRef }}" aria-hidden="true" style="display:{{ mo.edge }}; position:sticky; top:0; height:100vh; flex:none; margin:calc(-1 * clamp(48px, 7vw, 128px)) 0 calc(clamp(48px, 7vw, 128px) - 100vh) calc(-1 * max(56px, clamp(28px, 6vw, 128px))); width:36px; z-index:7; pointer-events:none;"><div style="position:absolute; inset:0 auto 0 0; width:4px; background:repeating-linear-gradient(to bottom, rgba(255,255,255,0.03) 0 1px, rgba(0,0,0,0.06) 1px 3px), #C4D8E0; background-attachment:fixed;"></div><div data-edge="1" style="position:absolute; inset:0 auto 0 3px; width:30px; background:#F4F8FA; -webkit-mask:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%221400%22%20viewBox%3D%220%200%2030%201400%22%3E%3Cpolygon%20fill%3D%22%23000%22%20points%3D%220%2C0%209%2C0%203%2C70%2011%2C160%204%2C212%2015%2C340%206%2C395%209%2C520%202%2C612%2013%2C700%207%2C795%2014%2C930%203%2C1012%2010%2C1120%205%2C1236%2013%2C1330%209%2C1400%200%2C1400%22/%3E%3C/svg%3E') 0 0 / 30px 1400px repeat-y; mask:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%221400%22%20viewBox%3D%220%200%2030%201400%22%3E%3Cpolygon%20fill%3D%22%23000%22%20points%3D%220%2C0%209%2C0%203%2C70%2011%2C160%204%2C212%2015%2C340%206%2C395%209%2C520%202%2C612%2013%2C700%207%2C795%2014%2C930%203%2C1012%2010%2C1120%205%2C1236%2013%2C1330%209%2C1400%200%2C1400%22/%3E%3C/svg%3E') 0 0 / 30px 1400px repeat-y;"></div><div data-edge="1" style="position:absolute; inset:0 auto 0 0; width:30px; background:repeating-linear-gradient(to bottom, rgba(255,255,255,0.03) 0 1px, rgba(0,0,0,0.06) 1px 3px), #C4D8E0; background-attachment:fixed; -webkit-mask:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%221400%22%20viewBox%3D%220%200%2030%201400%22%3E%3Cpolygon%20fill%3D%22%23000%22%20points%3D%220%2C0%209%2C0%203%2C70%2011%2C160%204%2C212%2015%2C340%206%2C395%209%2C520%202%2C612%2013%2C700%207%2C795%2014%2C930%203%2C1012%2010%2C1120%205%2C1236%2013%2C1330%209%2C1400%200%2C1400%22/%3E%3C/svg%3E') 0 0 / 30px 1400px repeat-y; mask:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2230%22%20height%3D%221400%22%20viewBox%3D%220%200%2030%201400%22%3E%3Cpolygon%20fill%3D%22%23000%22%20points%3D%220%2C0%209%2C0%203%2C70%2011%2C160%204%2C212%2015%2C340%206%2C395%209%2C520%202%2C612%2013%2C700%207%2C795%2014%2C930%203%2C1012%2010%2C1120%205%2C1236%2013%2C1330%209%2C1400%200%2C1400%22/%3E%3C/svg%3E') 0 0 / 30px 1400px repeat-y;"></div></div>
+    <sc-if value="{{ noCase }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex; flex-direction:column; gap:56px;">
+      <sc-if value="{{ w.img }}" hint-placeholder-val="{{ false }}">
+      <figure style="margin:0;">
+          <sc-if value="{{ w.isVid }}" hint-placeholder-val="{{ false }}"><video data-loop="1" src="{{ w.video }}" poster="{{ w.imgSrc }}" muted loop playsinline preload="none" style="display:block; width:100%; height:auto;"></video></sc-if>
+          <sc-if value="{{ w.isPic }}" hint-placeholder-val="{{ true }}"><img src="{{ w.imgSrc }}" alt="{{ w.title }}" style="display:block; width:100%; height:auto;"></sc-if>
+      </figure>
+      </sc-if>
+      <sc-if value="{{ w.pubTop }}" hint-placeholder-val="{{ false }}">
+        <section id="sec-pub" style="scroll-margin-top:24px; display:flex; flex-direction:column; gap:20px;">
+          <h2 style="margin:0; font-size-adjust:none; display:flex; align-items:stretch; font-weight:400; line-height:1;"><span style="display:flex; align-items:center; background:#F2777A; color:#000; padding:6px 12px; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:22px; letter-spacing:0.06em;">★</span><span style="display:flex; align-items:center; padding:6px 16px; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(28px, 2.6vw, 40px);">Publication</span></h2>
+          <p style="margin:0; max-width:68ch; font-size:clamp(16px, 1.15vw, 18px); line-height:1.5; color:#F5F5F5;">{{ w.pub.cite }}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; font-size:15px; color:#A7BECB;">
+            <a href="{{ w.pub.url }}" target="_blank" rel="noopener" style="background:#F5F5F5; color:#000; padding:6px 14px; text-decoration:none; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:15px;" style-hover="background:#F2777A;">DOI: {{ w.pub.doi }} ↗</a>
+            <span>{{ w.pub.note }}</span>
+          </div>
+        </section>
+      </sc-if>
+      <sc-for list="{{ w.secs }}" as="sec" hint-placeholder-count="5">
+        <section id="{{ sec.id }}" style="scroll-margin-top:24px; display:flex; flex-direction:column; gap:28px;">
+          <sc-if value="{{ sec.hasH }}" hint-placeholder-val="{{ true }}">
+            <h2 style="margin:0; font-size-adjust:none; display:flex; align-items:stretch; font-weight:400; line-height:1;"><span style="display:flex; align-items:center; background:#F5F5F5; color:#000; padding:6px 12px; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:22px; letter-spacing:0.06em;">{{ sec.n }}</span><span style="display:flex; align-items:center; padding:6px 16px; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(28px, 2.6vw, 40px);">{{ sec.h }}</span></h2>
+          </sc-if>
+          <sc-if value="{{ sec.hasP }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex; flex-direction:column; gap:0.9em; font-size:{{ bodySize }}; line-height:1.7; max-width:66ch;">
+            <sc-for list="{{ sec.ps }}" as="p" hint-placeholder-count="2">
+              <p style="margin:0; text-wrap:pretty; color:{{ p.ink }};">{{ p.t }}</p>
+            </sc-for>
+          </div>
+          </sc-if>
+          <sc-if value="{{ sec.hasQuotes }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; flex-wrap:wrap; gap:12px; font-size:clamp(17px, 1.2vw, 19px);">
+              <sc-for list="{{ sec.quotes }}" as="q" hint-placeholder-count="3">
+                <span style="border-left:4px solid #F2777A; background:#161616; padding:8px 14px;">“{{ q.t }}”</span>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ sec.hasFigs }}" hint-placeholder-val="{{ true }}">
+          <div style="display:grid; grid-template-columns:{{ sec.figCols }}; gap:20px; align-items:start;">
+          <sc-for list="{{ sec.figs }}" as="f" hint-placeholder-count="0">
+            <figure style="margin:0;">
+              <sc-if value="{{ f.isVid }}" hint-placeholder-val="{{ false }}"><video data-loop="1" src="{{ f.video }}" poster="{{ f.src }}" muted loop playsinline preload="none" style="display:block; width:{{ f.width }}; max-width:100%; height:auto;"></video></sc-if><sc-if value="{{ f.isCtl }}" hint-placeholder-val="{{ false }}"><div data-vwrap="1" style="position:relative; width:{{ f.width }}; max-width:100%; background:#000; overflow:hidden;"><video data-ctl="1" src="{{ f.video }}" poster="{{ f.src }}" playsinline preload="metadata" style="display:block; width:100%; height:auto; cursor:pointer;"></video><button data-vplay="1" aria-label="Play" style="all:unset; position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); width:76px; height:76px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(18,24,28,0.55); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); box-shadow:0 0 0 1px rgba(245,245,245,0.35); cursor:pointer; transition:opacity 0.15s, background 0.15s;" style-hover="background:rgba(242,119,122,0.85);"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" style="display:block; margin-left:4px;"><path fill="#F5F5F5" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.2-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></button><div data-vbar="1" style="position:absolute; left:0; right:0; bottom:0; display:flex; align-items:center; gap:8px; padding:18px 10px 8px; background:linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.75)); transition:opacity 0.2s;"><button data-vtoggle="1" aria-label="Play or pause" style="all:unset; cursor:pointer; color:#F5F5F5; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:none; font-size:12px; line-height:1; padding:4px 6px; width:22px; text-align:center;">&#9654;</button><input data-vseek="1" type="range" min="0" max="1000" step="1" aria-label="Seek" style="flex:1; min-width:40px; margin:0; accent-color:#F2777A; cursor:pointer;"><span data-vtime="1" style="color:#F5F5F5; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:none; font-size:12px; white-space:nowrap;">0:00 / 0:00</span><button data-vmute="1" aria-label="Mute or unmute" style="all:unset; cursor:pointer; color:#F5F5F5; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:none; font-size:12px; line-height:1; padding:4px 6px; display:flex; align-items:center;"></button><input data-vvol="1" type="range" min="0" max="100" step="1" aria-label="Volume" style="width:72px; margin:0; accent-color:#F5F5F5; cursor:pointer;"><button data-vfs="1" aria-label="Fullscreen" style="all:unset; cursor:pointer; color:#F5F5F5; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:none; font-size:12px; line-height:1; padding:4px 6px;">&#x26F6;</button></div></div></sc-if><sc-if value="{{ f.isPic }}" hint-placeholder-val="{{ true }}"><a href="{{ f.href }}" target="_blank" rel="noopener" style="display:block;"><img src="{{ f.src }}" alt="{{ f.cap }}" loading="lazy" style="display:block; width:{{ f.width }}; max-width:100%; height:auto;"></a></sc-if>
+              <figcaption style="margin-top:10px; font-size:14px; line-height:1.4; color:#A7BECB;">{{ f.cap }}</figcaption>
+            </figure>
+          </sc-for>
+          </div>
+          </sc-if>
+        </section>
+      </sc-for>
+      <sc-if value="{{ w.pubBottom }}" hint-placeholder-val="{{ false }}">
+        <section id="sec-pub" style="scroll-margin-top:24px; display:flex; flex-direction:column; gap:20px;">
+          <h2 style="margin:0; font-size-adjust:none; display:flex; align-items:stretch; font-weight:400; line-height:1;"><span style="display:flex; align-items:center; background:#F2777A; color:#000; padding:6px 12px; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:22px; letter-spacing:0.06em;">★</span><span style="display:flex; align-items:center; padding:6px 16px; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(28px, 2.6vw, 40px);">Publication</span></h2>
+          <p style="margin:0; max-width:68ch; font-size:clamp(16px, 1.15vw, 18px); line-height:1.5; color:#F5F5F5;">{{ w.pub.cite }}</p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; font-size:15px; color:#A7BECB;">
+            <a href="{{ w.pub.url }}" target="_blank" rel="noopener" style="background:#F5F5F5; color:#000; padding:6px 14px; text-decoration:none; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:15px;" style-hover="background:#F2777A;">DOI: {{ w.pub.doi }} ↗</a>
+            <span>{{ w.pub.note }}</span>
+          </div>
+        </section>
+      </sc-if>
+    </div>
+    </sc-if>
+    <sc-if value="{{ hasCase }}" hint-placeholder-val="{{ false }}">
+    <div style="display:flex; flex-direction:column; gap:72px; padding-bottom:64px;">
+      
+      <div id="ss-about" style="scroll-margin-top:24px; display:flex; flex-direction:column; gap:40px;">
+        <div style="padding:0; display:flex;"><h2 style="margin:0; font-size-adjust:none; display:flex; align-items:stretch; font-weight:400; line-height:1;"><span style="display:flex; align-items:center; background:#F5F5F5; color:#000; padding:6px 12px; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:22px; letter-spacing:0.06em;">Stage 01</span><span style="display:flex; align-items:center; padding:6px 16px; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(28px, 2.6vw, 40px);">About</span></h2></div>
+        <div style="padding:0; display:flex; flex-direction:column; gap:0.9em; font-size:clamp(19px, 1.35vw, 21px); line-height:1.35;"><p style="margin:0; text-wrap:pretty;">In this 3D Top-Down game, you will take on the role of a durian, spread its distinctive aroma to all the apples in the fridge!<br>As you deliver the apples to the “odor-blend zone,” watch out for attacks from fiery chili peppers, falling soda cans, and sudden appearances of fruit knives!</p></div>
+        <div style="padding:0; display:flex; flex-direction:column; gap:0.9em; font-size:clamp(19px, 1.35vw, 21px); line-height:1.35;"><p style="margin:0; text-wrap:pretty;">Smell Storm is my debut project as a solo developer, where I took charge of the entire creative process (from game design and art direction to programming).</p><p style="margin:0; text-wrap:pretty;">On July 20, 2025, I brought the game to the <strong style="background:#F5F5F5; color:#000; padding:0 4px; font-weight:400;">Chengdu Comiday 29 Comic-Con</strong> for its first public showcase. This event was a crucial playtest session that allowed me to observe live player interactions.</p><p style="margin:0; text-wrap:pretty;">Additionally, Smell Storm has been recognized with the Bronze Award in the ICIAD Award and the Bronze Award in the 2025 Asia Trans-a Design Innovative Award.</p><p style="margin:0; text-wrap:pretty;">Thank you Smell Storm!</p></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:40px; padding-top:96px; border-top:3px dotted #A7BECB;">
+        <div style="padding:0; display:flex;"><h2 style="margin:0; font-size-adjust:none; display:flex; align-items:stretch; font-weight:400; line-height:1;"><span style="display:flex; align-items:center; background:#F5F5F5; color:#000; padding:6px 12px; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size:22px; letter-spacing:0.06em;">Stage 02</span><span style="display:flex; align-items:center; padding:6px 16px; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(28px, 2.6vw, 40px);">Game Design</span></h2></div>
+        <h3 id="ss-story" style="margin:48px 0 -8px; font-size-adjust:none; padding:0; display:flex; align-items:center; gap:12px; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-weight:400; font-size:clamp(24px, 2vw, 30px); line-height:1; color:#F5F5F5; scroll-margin-top:24px;"><span style="color:#F2777A; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42;">▶</span><span>Story</span><span style="flex:1; border-top:3px dotted #A7BECB; opacity:0.6;"></span></h3>
+        <div style="padding:0; display:flex; flex-direction:column; gap:0.9em; font-size:clamp(19px, 1.35vw, 21px); line-height:1.35;"><p style="margin:0; text-wrap:pretty;">YOU! are a durian—king of fruits, master of stink, living peacefully in a fridge, until...</p></div>
+        <div style="padding:0; display:flex; flex-direction:column; gap:0.9em; font-size:clamp(19px, 1.35vw, 21px); line-height:1.35;"><p style="margin:0; text-wrap:pretty;">Led by the fiery peppers and bossy apples, who can no longer stand your pungent aroma, the other foods have launched a full-blown rebellion to kick you out.</p><p style="margin:0; text-wrap:pretty;">Outrageous! Roll, dodge, and blast your glorious aroma across the fridge.</p><p style="margin:0; text-wrap:pretty;">Show them who really rules this kitchen!</p><p style="margin:0; text-wrap:pretty;">But remember... time’s ticking. Move fast, and don’t let apples bruise!</p></div>
+        <h3 id="ss-mechanics" style="margin:48px 0 -8px; font-size-adjust:none; padding:0; display:flex; align-items:center; gap:12px; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-weight:400; font-size:clamp(24px, 2vw, 30px); line-height:1; color:#F5F5F5; scroll-margin-top:24px;"><span style="color:#F2777A; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42;">▶</span><span>Mechanics</span><span style="flex:1; border-top:3px dotted #A7BECB; opacity:0.6;"></span></h3>
+        <div style="padding:0; display:flex; flex-direction:column; gap:0.9em; font-size:clamp(19px, 1.35vw, 21px); line-height:1.35;"><p style="margin:0; text-wrap:pretty;">In this game, players take on the role of a Durian inside a fridge, aiming to infuse Apples with the durian’s distinctive aroma by driving or luring them to odor-blend zones.</p></div>
+        <div style="padding:0; display:flex; flex-direction:column; gap:0.9em; font-size:clamp(19px, 1.35vw, 21px); line-height:1.35;"><p style="margin:0; text-wrap:pretty;">When hit by Pepper with a snowball, the player is frozen for 3s.</p><p style="margin:0; text-wrap:pretty;">If the player falls off a cliff or is harmed by obstacles, it will respawn at the starting point.</p></div>
+        <div style="padding:0; font-size:clamp(19px, 1.35vw, 21px); line-height:1.35;">
+          <p style="margin:0 0 24px;">Apples have 3 states:</p>
+          <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:20px;">
+            <div style="background:#161616;"><div style="background:#A7BECB; color:#000; padding:2px 10px; font-family:'Pixelify Sans', monospace; font-size-adjust:none;">1 Patrol</div><div style="padding:16px 18px 18px;">Move randomly inside the fridge.</div></div>
+            <div style="background:#161616;"><div style="background:#A7BECB; color:#000; padding:2px 10px; font-family:'Pixelify Sans', monospace; font-size-adjust:none;">2 Escape</div><div style="padding:16px 18px 18px;">When durian’s odor ring touches, apples accelerate in the opposite direction.</div></div>
+            <div style="background:#161616;"><div style="background:#A7BECB; color:#000; padding:2px 10px; font-family:'Pixelify Sans', monospace; font-size-adjust:none;">3 Attracted</div><div style="padding:16px 18px 18px;">When hit by durian’s odor skill, follow the durian for 3s, then return to patrol.</div></div>
+          </div>
+        </div>
+        <div style="margin:0; border:3px solid #F2777A; display:flex; flex-wrap:wrap; align-items:stretch; font-size:clamp(19px, 1.35vw, 21px); line-height:1.35;"><span style="display:flex; align-items:center; background:#F2777A; color:#000; padding:6px 12px;">Watch Out!</span><span style="padding:6px 14px; flex:1 1 240px;"> Handle with care —collision damage will affect your score.</span></div>
+        <h3 id="ss-win" style="margin:48px 0 -8px; font-size-adjust:none; padding:0; display:flex; align-items:center; gap:12px; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-weight:400; font-size:clamp(24px, 2vw, 30px); line-height:1; color:#F5F5F5; scroll-margin-top:24px;"><span style="color:#F2777A; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42;">▶</span><span>Win Condition</span><span style="flex:1; border-top:3px dotted #A7BECB; opacity:0.6;"></span></h3>
+        
+        <h3 id="ss-levels" style="margin:48px 0 -8px; font-size-adjust:none; padding:0; display:flex; align-items:center; gap:12px; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-weight:400; font-size:clamp(24px, 2vw, 30px); line-height:1; color:#F5F5F5; scroll-margin-top:24px;"><span style="color:#F2777A; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42;">▶</span><span>Level Design</span><span style="flex:1; border-top:3px dotted #A7BECB; opacity:0.6;"></span></h3>
+        <div style="padding:0; display:flex; flex-direction:column; gap:0.9em; font-size:clamp(19px, 1.35vw, 21px); line-height:1.35;"><p style="margin:0; text-wrap:pretty;">In this game, a total of four levels (including the tutorial) have undergone full testing, with each level gradually introducing new interactive elements.</p></div>
+        
+        <div style="display:flex; flex-direction:column; gap:40px;">
+          <div style="display:flex; flex-direction:column; gap:12px;"><div style="padding:0; display:flex; gap:14px; font-size:clamp(19px, 1.35vw, 21px); line-height:1.35;"><span style="flex:none; background:#F5F5F5; color:#000; padding:0 6px; height:fit-content;">Level0</span><span style="text-wrap:pretty;">Level0 (Tutorial) introduces the core interactions. Camera guidance and UI prompts teach the player how to grab apples and deliver them to the destination (odor-blend zone).</span></div></div>
+          <div style="display:flex; flex-direction:column; gap:12px;"><div style="padding:0; display:flex; gap:14px; font-size:clamp(19px, 1.35vw, 21px); line-height:1.35;"><span style="flex:none; background:#F5F5F5; color:#000; padding:0 6px; height:fit-content;">Level1</span><span style="text-wrap:pretty;">Level1 introduces the core interactions. Camera guidance and UI prompts teach the player how to grab apples and deliver them to the destination (odor-blend zone).</span></div></div>
+          <div style="display:flex; flex-direction:column; gap:12px;"><div style="padding:0; display:flex; gap:14px; font-size:clamp(19px, 1.35vw, 21px); line-height:1.35;"><span style="flex:none; background:#F5F5F5; color:#000; padding:0 6px; height:fit-content;">Level2</span><span style="text-wrap:pretty;">Level2 Introduces gummy bears for platforming and conveyors that only apples can pass. Players must plan separate routes for themselves and the apples.</span></div></div>
+          <div style="display:flex; flex-direction:column; gap:12px;"><div style="padding:0; display:flex; gap:14px; font-size:clamp(19px, 1.35vw, 21px); line-height:1.35;"><span style="flex:none; background:#F5F5F5; color:#000; padding:0 6px; height:fit-content;">Level3</span><span style="text-wrap:pretty;">Level3 Introduces environmental variation: a fridge blackout triggers temporary darkness, and visuals shift from snow to rain. Cola cans act as both hazards and temporary platforms.</span></div></div>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ hasSet }}" hint-placeholder-val="{{ false }}">
+    <section style="margin-top:96px; padding-top:96px; border-top:3px dotted #A7BECB; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42;">
+      <div style="filter:drop-shadow(0 6px 14px rgba(0,0,0,0.35));">
+        <div aria-hidden="true" style="height:9px; background:conic-gradient(from 135deg at 50% 0%, #F5F5F5 90deg, transparent 0) 0 0 / 18px 100% repeat-x;"></div>
+        <div style="background:#F5F5F5; color:#1A1A1A; padding:10px 0 6px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 16px; padding:6px 22px 12px; font-size:17px; letter-spacing:0.04em; color:#555;"><span>Set Menu · {{ set.course }}</span><span>{{ set.pos }} / {{ set.count }}</span></div>
+        <div style="margin:0 22px; border-top:2px dashed #BDBDBD;"></div>
+        <div style="padding:16px 22px 10px; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 20px;">
+          <span style="font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(26px, 2.4vw, 36px); line-height:1; color:#000;">{{ set.name }}</span>
+          <a data-sfx="link" href="{{ set.href }}" target="_blank" rel="noopener" style="font-size:18px; color:#C9454A; text-decoration:none;" style-hover="color:#000;">Full Course Site ↗</a>
+        </div>
+        <div style="display:flex; flex-direction:column; padding:4px 0 6px;">
+          <sc-for list="{{ set.items }}" as="s" hint-placeholder-count="5">
+            <a data-sfx="select" href="{{ s.href }}" onClick="{{ s.go }}" aria-current="{{ s.aria }}" style="display:flex; align-items:center; gap:14px; padding:8px 22px; font-size:19px; text-decoration:none; background:{{ s.bg }}; color:{{ s.ink }};" style-hover="background:#F2777A; color:#000;"><span style="width:1ch; color:#C9454A; visibility:{{ s.vis }}; animation:hkblink 1s steps(1) infinite;">▶</span><span style="width:8ch; flex:none; color:#777;">{{ s.wk }}</span><span style="flex:1; min-width:0;">{{ s.title }}</span><span style="flex:none; color:#777;">{{ s.tag }}</span></a>
+          </sc-for>
+        </div>
+        </div>
+        <div aria-hidden="true" style="height:9px; background:conic-gradient(from -45deg at 50% 100%, #F5F5F5 90deg, transparent 0) 0 0 / 18px 100% repeat-x;"></div>
+      </div>
+    </section>
+    </sc-if>
+    <nav aria-label="Previous and next dish" style="position:sticky; bottom:0; z-index:5; margin:auto calc(-1 * clamp(28px, 6vw, 128px)) 0 calc(-1 * max(56px, clamp(28px, 6vw, 128px))); padding-top:96px; pointer-events:none; display:grid; grid-template-columns:1fr 1fr; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; font-size-adjust:none;">
+      <a data-sfx="select" href="{{ w.prev.href }}" onClick="{{ w.prev.go }}" style="pointer-events:auto; min-width:0; display:flex; flex-direction:column; gap:4px; padding:14px clamp(16px, 3vw, 48px); background:#1A2227; color:#E6E6E6; border-top:1px solid #2A3640; text-decoration:none;" style-hover="background:#F2777A; border-color:#F2777A; color:#000;">
+        <span style="font-size:16px; letter-spacing:0.06em; opacity:0.6;">◀ Previous Dish</span>
+        <span style="font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(18px, 1.6vw, 24px); line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ w.prev.title }}</span>
+      </a>
+      <a data-sfx="select" href="{{ w.next.href }}" onClick="{{ w.next.go }}" style="pointer-events:auto; min-width:0; display:flex; flex-direction:column; align-items:flex-end; gap:4px; padding:14px clamp(16px, 3vw, 48px); background:#1A2227; color:#E6E6E6; border-top:1px solid #2A3640; border-left:1px solid #2A3640; text-decoration:none; text-align:right;" style-hover="background:#F2777A; border-color:#F2777A; color:#000;">
+        <span style="font-size:16px; letter-spacing:0.06em; opacity:0.6;">Next Dish ▶</span>
+        <span style="max-width:100%; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-size:clamp(18px, 1.6vw, 24px); line-height:1.1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ w.next.title }}</span>
+      </a>
+    </nav>
+  </main>
+</div>
+</sc-if>
+
+<sc-if value="{{ isC }}" hint-placeholder-val="{{ false }}">
+<div id="1c" data-screen-label="1c Window" style="min-height:100vh; background:#000; color:#F5F5F5; font-family:'Cascadia Mono', ui-monospace, monospace; font-size-adjust:0.42; padding:24px 5% 64px; display:flex; flex-direction:column; gap:20px;">
+  <nav style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; font-size:20px;">
+    <a href="{{ w.backHref }}" onClick="{{ backClick }}" style="text-decoration:none;">◀ Back to Menu</a>
+    <span style="color:#A7BECB;">Dish {{ w.num }} / {{ total }}</span>
+  </nav>
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap:20px; align-items:stretch;">
+    <div style="grid-column:1 / -1; border:3px solid #F5F5F5; box-shadow:inset 0 0 0 3px #000, inset 0 0 0 5px #F5F5F5;">
+      <div style="display:flex; justify-content:space-between; gap:12px; background:#F5F5F5; color:#000; padding:4px 12px; font-size:20px;"><span>{{ w.file }}</span><span>■ ■ ■</span></div>
+      <div style="padding:10px;">
+        <div style="aspect-ratio:21/9; background:#A7BECB; position:relative; overflow:hidden;">
+          <sc-if value="{{ w.img }}" hint-placeholder-val="{{ false }}">
+            <div role="img" aria-label="{{ w.title }}" style="position:absolute; inset:6%; background-image:{{ w.bgImg }}; background-size:contain; background-repeat:no-repeat; background-position:center;"></div>
+          </sc-if>
+          <sc-if value="{{ w.noImg }}" hint-placeholder-val="{{ true }}">
+            <div style="position:absolute; inset:0; background:repeating-linear-gradient(135deg, #BADAE3 0 10px, #A7BECB 10px 20px); display:flex; align-items:center; justify-content:center; color:#000; font-size:22px; letter-spacing:0.08em;">Key image / video</div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+    <div style="border:3px solid #F5F5F5; box-shadow:inset 0 0 0 3px #000, inset 0 0 0 5px #F5F5F5; padding:22px 24px; display:flex; flex-direction:column; gap:16px;">
+      <h1 style="margin:0; font-family:'Pixelify Sans', monospace; font-size-adjust:none; font-weight:400; font-size:clamp(44px, 5.4vw, 84px); line-height:0.95;">{{ w.title }}</h1>
+      <div style="font-size:22px; color:#A7BECB;">{{ w.desc }}</div>
+      <div style="display:flex; flex-direction:column; gap:8px; font-size:20px; margin-top:6px;">
+        <sc-for list="{{ w.meta }}" as="m" hint-placeholder-count="4">
+          <div style="display:flex; gap:10px;"><span style="color:#F2777A;">▶</span><span style="width:7ch; color:#A7BECB;">{{ m.k }}</span><span>{{ m.v }}</span></div>
+        </sc-for>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:auto;">
+        <sc-for list="{{ w.links }}" as="l" hint-placeholder-count="2">
+          <a href="{{ l.href }}" style="background:#F5F5F5; color:#000; padding:4px 12px; text-decoration:none; font-size:20px;" style-hover="background:#F2777A;">{{ l.label }}</a>
+        </sc-for>
+      </div>
+    </div>
+    <div style="border:3px solid #F5F5F5; box-shadow:inset 0 0 0 3px #000, inset 0 0 0 5px #F5F5F5; padding:22px 24px; display:flex; flex-direction:column; gap:12px;">
+      <div style="align-self:flex-start; background:#A7BECB; color:#000; padding:0 8px; font-size:20px;">Chef</div>
+      <div style="font-size:clamp(20px, 1.7vw, 24px); line-height:1.45;">
+        <sc-for list="{{ w.body }}" as="p" hint-placeholder-count="2">
+          <p style="margin:0 0 0.8em; text-wrap:pretty; color:{{ p.ink }};">{{ p.t }}</p>
+        </sc-for>
+      </div>
+      <div style="margin-top:auto; align-self:flex-end; color:#F2777A; animation:hkblink 1s infinite;">▼</div>
+    </div>
+  </div>
+  <div style="border:3px solid #F5F5F5; box-shadow:inset 0 0 0 3px #000, inset 0 0 0 5px #F5F5F5; padding:18px 20px 20px;">
+    <div style="font-size:20px; color:#A7BECB; margin-bottom:12px;">Process · {{ galleryCount }} items</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap:10px;">
+      <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="4">
+        <div style="aspect-ratio:1; border:2px solid #A7BECB; background:repeating-linear-gradient(135deg, #1a1a1a 0 8px, #111 8px 16px); display:flex; align-items:flex-end; padding:8px 10px; font-size:17px; color:#A7BECB;" style-hover="border-color:#F2777A;">{{ g.label }}</div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px; margin-top:12px;">
+    <a data-sfx="cursorDown" href="{{ w.prev.href }}" onClick="{{ w.prev.go }}" aria-label="Previous dish" style="width:44px; height:44px; display:flex; align-items:center; justify-content:center; background:#F5F5F5; color:#000; text-decoration:none; font-size:22px;" style-hover="background:#F2777A;">◀</a>
+    <div style="min-width:min(100%, 300px); height:44px; padding:0 18px; border:3px solid #F5F5F5; display:flex; align-items:center; justify-content:center; gap:12px; font-size:20px;"><span style="color:#A7BECB;">Select Dish</span><span>{{ w.num }} / {{ total }}</span></div>
+    <a data-sfx="cursorUp" href="{{ w.next.href }}" onClick="{{ w.next.go }}" aria-label="Next dish" style="width:44px; height:44px; display:flex; align-items:center; justify-content:center; background:#F5F5F5; color:#000; text-decoration:none; font-size:22px;" style-hover="background:#F2777A;">▶</a>
+  </div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;],&quot;default&quot;:&quot;b&quot;,&quot;tsType&quot;:&quot;'a'|'b'|'c'&quot;},&quot;bodyFont&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;plex-sans&quot;,&quot;geist&quot;,&quot;plex-mono&quot;,&quot;cascadia&quot;,&quot;martian&quot;],&quot;default&quot;:&quot;plex-sans&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;sidebar&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;narrower&quot;,&quot;narrow&quot;,&quot;medium&quot;,&quot;wide&quot;],&quot;default&quot;:&quot;narrower&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+const WORKS = [
+  {
+    "id": 16,
+    "title": "Wobbly Love",
+    "year": "2026",
+    "type": "Game",
+    "cats": [
+      "Game",
+      "Physical Computing"
+    ],
+    "role": "Project lead, programming, game design, 3D art",
+    "team": "Siyin Yan, Amelie Zhang, Jancy Luo, Xin Yi",
+    "tools": "Unity, Arduino, pressure sensors, relay, blower",
+    "desc": "Your date is a real inflatable tube man — hold his hand when he reaches out",
+    "sections": [
+      {
+        "h": "",
+        "p": [
+          "Your date is a real inflatable tube man! Squeeze our pressure-sensing hand controller to hold his hand whenever he reaches out or the cameras flash. Leave him hanging and he deflates; squeeze too long and his heart can’t take it. POP! A silly, sweet date you can feel."
+        ],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/wobbly-full.jpg",
+            "video": "assets/wobbly-full.mp4",
+            "controls": true
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "In Wobbly Love, a human-sized inflatable tube man is the controller. Everyone secretly wants to grab those flailing arms, so that became the core mechanic: catch his hands and hold on. Air drives his movement, so his arms swing high, low, left and right in ways even we can’t predict, and players end up chasing, missing and twisting into awkward poses."
+        ],
+        "figCols": "1fr 1fr",
+        "figs": [
+          {
+            "src": "assets/wobbly-play.jpg",
+            "video": "assets/wobbly-play.mp4",
+            "cap": "It only gets harder — and faster"
+          },
+          {
+            "src": "assets/wobbly-deflate.jpg",
+            "video": "assets/wobbly-deflate.mp4",
+            "cap": "Let go and he deflates. Hold too long and he pops"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "The camera flash adds more chaos. Onlookers join in with a second camera controller: they can snap a photo at any moment, and the player has to be holding his hand when the flash goes off."
+        ],
+        "figs": [
+          {
+            "src": "assets/wobbly-hri.jpg",
+            "cap": "Physical interaction, on-screen gameplay and the hand controller"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "Under the hood, Velostat pressure sensors in both of his hands, on his head and around his torso let players hold hands, pat his head or hug him. An Arduino Uno reads them and talks to the Unity game over USB serial, while a power relay and a PWM-controlled fan decide when he stands tall and when he collapses."
+        ],
+        "figCols": "1.66fr 1.79fr",
+        "figs": [
+          {
+            "src": "assets/wobbly-setup.jpg",
+            "cap": "Installation setup"
+          },
+          {
+            "src": "assets/wobbly-system.jpg",
+            "cap": "System diagram: sensors, Arduino, Unity and the spectator shutter"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "We got there through rounds of playtesting at ITP and the NYU Game Center."
+        ],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/wobbly-playtest.jpg",
+            "video": "assets/wobbly-playtest.mp4",
+            "cap": "Playtesting"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [],
+        "figs": [
+          {
+            "src": "assets/wobbly-team.jpg",
+            "width": "720px"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/wobbly-cover.jpg",
+            "video": "assets/wobbly-cover.mp4"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Blog",
+        "href": "https://troubled-chauffeur-996.notion.site/Wobbly-Love-Tube-Man-Blog-4195e318224280be9285e133d7fe22ad"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "HeyFlora",
+    "year": "2026",
+    "type": "Physical Computing",
+    "cats": [
+      "Physical Computing",
+      "Research"
+    ],
+    "role": "Co-first author",
+    "team": "Kiki Keqi Niu, Zihan Gao",
+    "tools": "XIAO ESP32S3, soil / light / bio-signal sensing, pneumatics",
+    "img": "assets/heyflora-cover.jpg",
+    "desc": "Children become plant doctors who hear, see and feel a real plant’s vital signs",
+    "links": [
+      {
+        "label": "Paper",
+        "href": "https://doi.org/10.1145/3830397.3841818"
+      }
+    ],
+    "pub": {
+      "cite": "Keqi Niu, Hanyu Zhang, and Zihan Gao. 2026. HeyFlora: A Tangible Role-Play Kit to Foster Children’s Empathy and Connection with Plants. In The 39th Annual ACM Symposium on User Interface Software and Technology (UIST Adjunct ’26), November 02–05, 2026, Detroit, MI, USA. ACM, New York, NY, USA, 3 pages.",
+      "doi": "10.1145/3830397.3841818",
+      "note": ""
+    },
+    "sections": [
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/heyflora-full.jpg",
+            "video": "assets/heyflora-full.mp4",
+            "controls": true,
+            "cap": "Full video (with sound)"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "Children’s contact with plants has drastically decreased in the digital era, causing them to overlook plants. Most existing solutions still rely on screens. Our work takes a different approach: drawing children into direct, hands-on engagement with plants through role-play. We present HeyFlora, a tangible interaction kit that reveals a plant’s hidden vital signs through audible and visual feedback. Children play “plant doctors,” observing, “diagnosing,” and “treating” real plants. Early user testing shows that this tangible approach meaningfully boosts children’s empathy toward plants and their curiosity to explore."
+        ],
+        "figs": [
+          {
+            "src": "assets/heyflora-poster.jpg",
+            "cap": "UIST 2026 poster",
+            "width": "560px"
+          },
+          {
+            "src": "assets/heyflora-uist.jpg",
+            "cap": "Presenting HeyFlora at UIST 2026, Detroit",
+            "width": "560px"
+          }
+        ],
+        "figCols": "0.707fr 0.632fr"
+      },
+      {
+        "h": "",
+        "p": [
+          "Children examine a real plant with physical tools: a stethoscope that plays sounds based on soil moisture, a blood-pressure cuff whose balloon inflates or deflates with light, and leaf electrodes that draw the plant’s bioelectrical activity as a live waveform. Then they treat it — watering or fertilizing with a syringe and bottle. An ESP32-based pipeline ties the tools together, with a XIAO ESP32S3 camera that identifies the species."
+        ],
+        "figs": [
+          {
+            "src": "assets/heyflora-img01.jpg",
+            "cap": "From check-in to check-up: each tool, what children see, and the sensing pipeline behind it (click to enlarge)"
+          }
+        ]
+      }
+    ],
+    "pubFirst": true
+  },
+  {
+    "id": 24,
+    "title": "Flying Shark",
+    "year": "In Progress",
+    "type": "Physical Computing",
+    "cats": [
+      "Physical Computing"
+    ],
+    "role": "Wiring, soldering, motor control",
+    "team": "Jacob Feit Mann, Yulan Shen",
+    "tools": "Arduino Nano 33 IoT, DRV8833, perfboard, helium shark balloon",
+    "desc": "Hacking an RC shark balloon so our own code can steer it",
+    "sections": [
+      {
+        "h": "",
+        "p": [
+          "Our Physical Computing final, still in progress: we’re hacking an off-the-shelf RC shark balloon so our own code can steer it."
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "The toy swims by swinging its tail and tilting its nose with a sliding weight. We keep its original motors and drive them from an Arduino Nano 33 IoT through a DRV8833 motor driver, all soldered onto a cut-down perfboard to stay within the balloon’s tiny lift budget."
+        ],
+        "figCols": "1fr 1fr",
+        "figs": [
+          {
+            "src": "assets/fs-ceiling.jpg",
+            "cap": "The shark balloon, up near the ceiling"
+          },
+          {
+            "src": "assets/fs-circuit.jpg",
+            "cap": "Nano 33 IoT, motor driver and a tiny battery, kept as light as possible"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "Along the way we fried a motor driver, found a broken gear in the tail motor, and learned to draw the wiring diagram before soldering. The full story is in our blog."
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Blog",
+        "href": "https://troubled-chauffeur-996.notion.site/12-6-Progress-we-found-our-way-42f5e318224280498801e8931e25b375"
+      }
+    ],
+    "img": "assets/fs-key.jpg"
+  },
+  {
+    "id": 1,
+    "title": "Smell Storm",
+    "year": "2025",
+    "type": "Game",
+    "cats": [
+      "Game"
+    ],
+    "role": "Game design, art direction, programming",
+    "team": "",
+    "tools": "Unity",
+    "img": "assets/ss-cover.jpg",
+    "video": "assets/ss-cover.mp4",
+    "desc": "Role-play as a durian inside a fridge",
+    "links": [
+      {
+        "label": "Full Project PDF",
+        "href": "https://drive.google.com/file/d/1xbBoQMhbq66sehMJWXofgDcxdGyoxiTe/view?usp=sharing"
+      }
+    ],
+    "sections": [
+      {
+        "h": "",
+        "p": [
+          "Smell Storm is a 3D top-down game where you play a durian, spreading its distinctive aroma to every apple in the fridge.",
+          "As you herd the apples into the “odor-blend zone,” watch out for fiery chili peppers, falling soda cans and fruit knives that appear out of nowhere."
+        ],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/ss-full2.jpg",
+            "video": "assets/ss-full2.mp4",
+            "controls": true
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/ss-lure.jpg",
+            "video": "assets/ss-lure.mp4",
+            "cap": "Stink up the apples and they follow you"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "I designed four levels, including a tutorial, that gradually introduce new elements like gummy-bear platforms, apple-only conveyors and a fridge blackout."
+        ],
+        "figCols": "1fr 1fr",
+        "figs": [
+          {
+            "src": "assets/ss-pepper.jpg",
+            "video": "assets/ss-pepper.mp4",
+            "cap": "Hit by a pepper’s snowball, you freeze for 3 seconds"
+          },
+          {
+            "src": "assets/ss-knife.jpg",
+            "video": "assets/ss-knife.mp4",
+            "cap": "Fruit knives"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1fr 1fr",
+        "figs": [
+          {
+            "src": "assets/ss-blackout.jpg",
+            "video": "assets/ss-blackout.mp4",
+            "cap": "Fridge blackout"
+          },
+          {
+            "src": "assets/ss-gummy.jpg",
+            "video": "assets/ss-gummy.mp4",
+            "cap": "Coke-can conveyors and gummy-bear platforms"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 23,
+    "title": "Small Climb",
+    "year": "In Progress",
+    "type": "Game",
+    "cats": [
+      "Game",
+      "Physical Computing"
+    ],
+    "role": "Fabrication",
+    "team": "Jon Topielski, Ziqi Yuan, Alex, Simon",
+    "tools": "",
+    "desc": "Climb with three fingers, keep two on the wall",
+    "img": "assets/sc-key.jpg",
+    "sections": [
+      {
+        "h": "",
+        "p": [
+          "Small Climb is a finger-climbing game for the class Beyond the Joystick. Players climb a small wall with three fingers, but at least two of them must stay pressed on the wall at all times."
+        ],
+        "figCols": "1fr 1fr",
+        "figs": [
+          {
+            "src": "assets/sc-proto1.jpg",
+            "cap": "First prototype: 3D-printed holds on a laser-cut board"
+          },
+          {
+            "src": "assets/sc-proto2.jpg",
+            "cap": "Button holds wired to an Arduino"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "Still in progress."
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "title": "Chompy Chompy",
+    "year": "2026",
+    "type": "Physical Computing",
+    "cats": [
+      "Physical Computing",
+      "Fabrication"
+    ],
+    "role": "Solo",
+    "team": "",
+    "tools": "Laser cutter, Flexcut3D, Arduino, Python, MediaPipe",
+    "set": "fab",
+    "wk": "Week 04",
+    "desc": "Follows your hand, bites when you make a fist",
+    "links": [
+      {
+        "label": "Process Journal",
+        "href": "https://troubled-chauffeur-996.notion.site/Fab-Week-04-Enclosure-3e75e3182242809baa82d7bcfa73e147"
+      }
+    ],
+    "sections": [
+      {
+        "h": "",
+        "p": [],
+        "figCols": "0.5625fr 0.8333fr",
+        "figs": [
+          {
+            "src": "assets/chompy-full.jpg",
+            "video": "assets/chompy-full.mp4",
+            "controls": true
+          },
+          {
+            "src": "assets/chompy-hc.jpg",
+            "video": "assets/chompy-hc.mp4",
+            "controls": true
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "Chompy Chompy is a laser-cut shark head that follows your hand and bites. Move your hand and the shark turns to face it; close your fist and its jaw snaps shut.",
+          "The assignment that week was to design an enclosure. My theme is sharks, so I thought: why not a shark head that can open its mouth?"
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "Two servos on a pan-tilt bracket sit inside a boxy plywood head: one turns the head, the other lifts the whole upper shell to open the mouth. A webcam tracks my hand with MediaPipe in Python and sends the angles to an Arduino."
+        ],
+        "figCols": "1fr 1fr",
+        "figs": [
+          {
+            "src": "assets/chompy-open.jpg",
+            "cap": "Two servos inside the plywood head"
+          },
+          {
+            "src": "assets/chompy-setup.jpg",
+            "cap": "Arduino and wiring"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 22,
+    "title": "Blood Ritual",
+    "year": "2026",
+    "type": "Physical Computing",
+    "cats": [
+      "Physical Computing"
+    ],
+    "role": "Design, fabrication, programming",
+    "team": "Yulan Shen",
+    "tools": "Arduino Uno, PCA9685 servo driver, raindrop sensor, 8 servos",
+    "desc": "Drip fake blood into a pumpkin and its eyeballs come alive",
+    "img": "assets/br-wake.jpg",
+    "video": "assets/br-wake.mp4",
+    "sections": [
+      {
+        "h": "",
+        "p": [
+          "Our Physical Computing midterm: a pumpkin covered in eyeballs. Drip fake blood into its head and it “comes back to life,” its eight eyes darting around; once it dries, it falls back asleep."
+        ],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/br-eyes.jpg",
+            "video": "assets/br-eyes.mp4",
+            "cap": "The eyes wake up"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "Inside, a raindrop sensor detects the blood, with two thresholds so the pumpkin doesn’t flicker between awake and asleep, and a PCA9685 servo driver moves each eye toward random targets in small steps. When the power couldn’t keep all eight eyes moving, we let them take turns in groups of four — which made it even creepier. More in our blog."
+        ],
+        "figCols": "1.78fr 1.5fr",
+        "figs": [
+          {
+            "src": "assets/br-open.jpg",
+            "video": "assets/br-open.mp4",
+            "cap": "Lifting the lid"
+          },
+          {
+            "src": "assets/br-inside.jpg",
+            "cap": "Inside the pumpkin"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Blog",
+        "href": "https://troubled-chauffeur-996.notion.site/Midterm-Blog-Blood-Ritual-3f75e318224280bca1e3f36e5890ab5c"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Gills, Please!",
+    "year": "2026",
+    "type": "Game",
+    "cats": [
+      "Game",
+      "Physical Computing"
+    ],
+    "role": "Programming, physical computing, game design",
+    "team": "Serena Shirui Yan, Linda Chen",
+    "tools": "",
+    "desc": "Breathe through a real mask to survive a subway packed with sardines",
+    "img": "assets/gills-cover.jpg",
+    "sections": [
+      {
+        "h": "",
+        "p": [
+          "Gills, Please! is an alt-ctrl game played with a real mask. Inspired by the crushing crowds on the Beijing Subway, you play a sardine spy and use your own breathing to survive a subway car packed with sardines."
+        ],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/gills-full.jpg",
+            "video": "assets/gills-full.mp4",
+            "controls": true
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1fr 1fr",
+        "figs": [
+          {
+            "src": "assets/gills-play.jpg",
+            "video": "assets/gills-play.mp4",
+            "cap": "Breathe through the mask to play"
+          },
+          {
+            "src": "assets/gills-game.jpg",
+            "video": "assets/gills-game.mp4",
+            "cap": "Sardines packed into a subway car"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "We made it in 48 hours at Global Game Jam 2026, and it won Best Gameplay and Best Teamwork at the Shanghai SFK site."
+        ],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/gills-show.jpg",
+            "video": "assets/gills-show.mp4",
+            "cap": "Showcase at the Shanghai SFK site"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "title": "No Neck No Anchor",
+    "year": "2026",
+    "type": "Game",
+    "cats": [
+      "Game",
+      "Physical Computing"
+    ],
+    "role": "Programming, physical computing, game design",
+    "team": "Serena Shirui Yan, Yifei Chen",
+    "tools": "Arduino, MPU6050",
+    "desc": "Aim and pat a plush seal to launch it across the ice",
+    "links": [
+      {
+        "label": "Play on itch.io",
+        "href": "https://serena-yan.itch.io/no-neck-no-anchor"
+      }
+    ],
+    "img": "assets/nn-key.jpg",
+    "sections": [
+      {
+        "h": "",
+        "p": [
+          "No Neck, No Anchor is a bright, stylized 3D physics puzzle game we made in 48 hours at CiGA Game Jam, on the theme “Anchor.” It’s a playful departure from my usual darker, more muted work."
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "Players reposition ice walls, place fish along the route, then rotate an Arduino-powered plush seal to aim and gently pat its tail to launch. The crying seal slides across the ice on its own tears, bouncing off walls as its Tear Meter drains. It’s a small metaphor for moving forward through tears: every wall it hits sends it in a new direction, until it reaches the igloo and finds an anchor of its own."
+        ],
+        "figs": [
+          {
+            "src": "assets/nn-game.jpg",
+            "cap": "The crying seal, sliding across the ice",
+            "width": "560px"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "The plush seal senses its rotation and the pat with an MPU6050 motion sensor."
+        ],
+        "figs": [
+          {
+            "src": "assets/nn-plush.jpg",
+            "cap": "The plush seal controller, wired to an Arduino",
+            "width": "480px"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Sharks Again and Again",
+    "year": "2026",
+    "type": "Fabrication",
+    "cats": [
+      "Fabrication"
+    ],
+    "role": "Solo",
+    "team": "",
+    "tools": "Band saw, drill press, laser cutter, Blender, Illustrator",
+    "set": "fab",
+    "wk": "Weeks 01–03",
+    "desc": "Three shark-themed fabrication exercises: a box, a charm chain, slotted skeletons",
+    "links": [
+      {
+        "label": "Course Site",
+        "href": "https://pomiestone-del.github.io/sharks-again/"
+      },
+      {
+        "label": "Process Journal",
+        "href": "https://troubled-chauffeur-996.notion.site/Intro-to-fab-doc-3dd5e318224280dd9da1c4c86c6b1a5e"
+      }
+    ],
+    "sections": [
+      {
+        "h": "",
+        "p": [
+          "This is part of what I made for Intro to Fabrication at ITP."
+        ]
+      },
+      {
+        "h": "Box Making",
+        "p": [
+          "I trimmed the edges square, drilled the recess on the drill press, separated the lid from the body, rounded the edges and hollowed it out, then added a screw so the lid swings. My apartment key fits inside exactly."
+        ],
+        "figCols": "1.333fr 0.75fr 0.75fr",
+        "figs": [
+          {
+            "src": "assets/sa-box-drill.jpg",
+            "cap": "Drilling the recess"
+          },
+          {
+            "src": "assets/sa-box-split.jpg",
+            "cap": "Separating lid from body"
+          },
+          {
+            "src": "assets/sa-box-hollow.jpg",
+            "cap": "Hollowing it out"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "This was actually my second box. On the first one I started cutting before drilling the recess, and when I went back in a hurry to make the hole deeper, the bit broke through the bottom. Lesson learned: drill first, cut later."
+        ],
+        "figCols": "0.75fr 1.333fr",
+        "figs": [
+          {
+            "src": "assets/sa-box-fail.jpg",
+            "cap": "The first box, drilled through"
+          },
+          {
+            "src": "assets/sa-box.jpg",
+            "cap": "The box, lid swung open"
+          }
+        ]
+      },
+      {
+        "h": "Five Things",
+        "p": [
+          "My theme is sharks, so five of them went onto one chain. I started from references on Pinterest and a rough Blender mockup to picture the set, then drew the outlines straight onto the board and cut them out on the band saw."
+        ],
+        "figCols": "1.367fr 1.333fr 1.333fr",
+        "figs": [
+          {
+            "src": "assets/sa-five-blender.jpg",
+            "cap": "Blender mockup"
+          },
+          {
+            "src": "assets/sa-five-outline.jpg",
+            "cap": "Outlines on the board"
+          },
+          {
+            "src": "assets/sa-five-saw.jpg",
+            "cap": "Band saw"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "Every piece was sanded by hand, though the tight corners between the fins were hard to reach, and then clamped down to drill the hole for the chain."
+        ],
+        "figCols": "0.75fr 0.75fr 1.333fr",
+        "figs": [
+          {
+            "src": "assets/sa-five-sand.jpg",
+            "cap": "Sanding"
+          },
+          {
+            "src": "assets/sa-five-clamp.jpg",
+            "cap": "Clamped for drilling"
+          },
+          {
+            "src": "assets/sa-charms.jpg",
+            "cap": "Five shark charms on one chain"
+          }
+        ]
+      },
+      {
+        "h": "Big & Small",
+        "p": [
+          "The logic came from a sliced-structure project from MIT CBA. I retraced the file in Illustrator, which was also how I learned Illustrator, and reset every slot to 3 mm. The test piece went together, but the slots didn’t line up very well."
+        ],
+        "figCols": "1.517fr 2.062fr",
+        "figs": [
+          {
+            "src": "assets/sa-bs-test.jpg",
+            "cap": "Test build from the MIT file"
+          },
+          {
+            "src": "assets/sa-bs-figma.jpg",
+            "cap": "My shark, split into parts in Figma"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "Then I drew my own shark: the side silhouette split lengthwise into four parts in Figma, which I know better, and circular ribs drawn in Illustrator, all laser cut from plywood and slotted by hand."
+        ],
+        "figCols": "1fr 1fr",
+        "figs": [
+          {
+            "src": "assets/sa-bs-cut.jpg",
+            "cap": "Laser-cut plywood parts"
+          },
+          {
+            "src": "assets/sa-bigsmall.jpg",
+            "cap": "Plywood sharks, plus a tiny acrylic one"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "For the small version I switched to 3 mm acrylic. On the first cut I set the dimensions wrong, so the pieces wouldn’t slot together and one of them snapped. The second version fit, with a little glue to hold it."
+        ],
+        "figs": [
+          {
+            "src": "assets/sa-bs-broken.jpg",
+            "cap": "First acrylic cut: wrong slots, one piece snapped",
+            "width": "380px"
+          }
+        ]
+      }
+    ],
+    "img": "assets/sa-collection.jpg"
+  },
+  {
+    "id": 13,
+    "title": "hand cranked: shark spraying water",
+    "year": "2026",
+    "type": "Physical Computing",
+    "cats": [
+      "Physical Computing",
+      "Fabrication"
+    ],
+    "role": "Solo",
+    "team": "",
+    "tools": "Blender, balsa wood, foam, arcade button, Arduino",
+    "set": "fab",
+    "wk": "Week 05",
+    "desc": "Turn the crank and a yarn-wrapped shark bobs up and sprays water",
+    "links": [
+      {
+        "label": "Process Journal",
+        "href": "https://troubled-chauffeur-996.notion.site/Fab-Week-05-FInal-Project-3f15e3182242809b8ffac18b2e5315a6"
+      }
+    ],
+    "sections": [
+      {
+        "h": "",
+        "p": [
+          "My final project for Intro to Fabrication: a hand-cranked shark. Turn the crank and the yarn-wrapped shark bobs up and down; when a cam inside comes around and presses a button, it sprays water."
+        ],
+        "figCols": "1.33fr 0.56fr",
+        "figs": [
+          {
+            "src": "assets/hc-final.jpg",
+            "cap": "Balsa box, yarn-wrapped foam shark"
+          },
+          {
+            "src": "assets/handcrankd-full.jpg",
+            "video": "assets/handcrankd-full.mp4",
+            "controls": true,
+            "cap": "Turn the crank (with sound)"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "It went from a cardboard prototype through several Blender models to balsa wood and carved foam, with a lot of re-measuring along the way, since every part of the mechanism depended on the others. The full process is in my journal."
+        ],
+        "figCols": "1fr 1fr",
+        "figs": [
+          {
+            "src": "assets/hc-proto.jpg",
+            "cap": "Cardboard prototype"
+          },
+          {
+            "src": "assets/hc-blender.jpg",
+            "cap": "Blender model"
+          },
+          {
+            "src": "assets/hc-foam.jpg",
+            "cap": "Carving the foam shark"
+          },
+          {
+            "src": "assets/hc-inside.jpg",
+            "cap": "The cam, button and circuit inside"
+          }
+        ]
+      }
+    ],
+    "img": "assets/hc-key.jpg",
+    "video": "assets/hc-key.mp4"
+  },
+  {
+    "id": 2,
+    "title": "Moon & Back",
+    "year": "2025",
+    "type": "Game",
+    "cats": [
+      "Game",
+      "Physical Computing"
+    ],
+    "role": "Programming",
+    "team": "Serena Shirui Yan",
+    "tools": "Unity, Arduino",
+    "desc": "Co-op puzzles, played by rotating a physical moon",
+    "img": "assets/moon-key.jpg",
+    "video": "assets/moon-key.mp4",
+    "links": [
+      {
+        "label": "Full Project PDF",
+        "href": "https://drive.google.com/file/d/1pB9Q31ux3m0a1pSEQU3MN3LFNFbY5c7B/view?usp=sharing"
+      }
+    ],
+    "sections": [
+      {
+        "h": "",
+        "p": [
+          "Moon & Back is a three-player co-op puzzle game built with Unity and Arduino, combining motion controls with collaborative problem-solving. Together, players solve levels to escape the Moon."
+        ],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/moon-full.jpg",
+            "video": "assets/moon-full.mp4",
+            "controls": true
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "It is inspired by Pixar’s short “La Luna”: three generations sweeping stars on the moon, each with their own ability. The Son can split a big star into smaller ones; the Father can move stars to new positions."
+        ],
+        "figs": []
+      },
+      {
+        "h": "",
+        "p": [
+          "The Grandfather rotates the moon itself through a physical, gyroscope-equipped moon controller, keeping the Father and Son from tilting too far and drifting off course."
+        ],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/moon-sync1.jpg",
+            "video": "assets/moon-sync1.mp4",
+            "cap": "Turning the physical moon turns the moon in the game"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "The Father and Son move with controller sticks and press B to use their abilities: the Father drops stars onto pressure plates to open doors, and the Son splits large stars to squeeze through tight spaces."
+        ],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/moon-sync2.jpg",
+            "video": "assets/moon-sync2.mp4"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/moon-controls.jpg",
+            "cap": "Each role’s controls: the Grandfather turns a real ball with a gyroscope inside; the Father and Son use gamepads"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "We kept playtesting and fixing: a reset key to keep the physical moon and the game in sync, a switch to Bluetooth for smoother play, and brighter characters with glowing stars."
+        ],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/moon-iter.jpg",
+            "video": "assets/moon-iter.mp4"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1.59fr 1.5fr",
+        "figs": [
+          {
+            "src": "assets/moon-pt2.jpg"
+          },
+          {
+            "src": "assets/moon-pt4.jpg"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/moon-starlogic.jpg",
+            "cap": "Star merge & split logic for the Son"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/moon-team.jpg",
+            "cap": "Serena and me"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Bird’s Dream",
+    "year": "2025",
+    "type": "Game",
+    "cats": [
+      "Game",
+      "Physical Computing"
+    ],
+    "role": "Game design, character art",
+    "team": "Kiki Keqi Niu, Hailu Zhang",
+    "tools": "Unity, Arduino, FSRs",
+    "desc": "Rhythm fighting with boxing gloves and a dance pad",
+    "img": "assets/bird-key.jpg",
+    "video": "assets/bird-key.mp4",
+    "sections": [
+      {
+        "h": "",
+        "p": [
+          "Bird’s Dream is a physical interaction game we made using Unity, Arduino and force-sensitive resistors.",
+          "It’s a rhythm fighting game: you play a bird that mutated and grew massive muscles from human pollution, and now strikes to the beat to take revenge on the enemies threatening its kind."
+        ],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/bird-full.jpg",
+            "video": "assets/bird-full.mp4",
+            "controls": true
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1fr 1fr",
+        "figs": [
+          {
+            "src": "assets/bird-g1v.jpg",
+            "video": "assets/bird-g1.mp4"
+          },
+          {
+            "src": "assets/bird-g2v.jpg",
+            "video": "assets/bird-g2.mp4"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "Players wear boxing gloves fitted with force-sensitive resistors to punch a sandbag, and move the character on a modified dance pad."
+        ],
+        "figCols": "1.71fr 0.87fr",
+        "figs": [
+          {
+            "src": "assets/bird-exhibit.jpg",
+            "cap": "The installation"
+          },
+          {
+            "src": "assets/bird-pad.jpg",
+            "video": "assets/bird-pad.mp4",
+            "cap": "Moving on the dance pad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Blooming Conductor",
+    "year": "2025",
+    "type": "Game",
+    "cats": [
+      "Game",
+      "AR & VR"
+    ],
+    "role": "3D art",
+    "team": "Zixiang Technology",
+    "tools": "Unity, shaders, MR hand tracking",
+    "desc": "Revive a withered garden with your bare hands, in MR",
+    "img": "assets/bloom-key.jpg",
+    "video": "assets/bloom-key.mp4",
+    "sections": [
+      {
+        "h": "",
+        "p": [
+          "Blooming Conductor is a hand-tracking MR rhythm game where you bring a withered garden back to life. As Nature’s Conductor, you use simple gestures in time with the music to make the plants grow and dance."
+        ],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/bloom-full.jpg",
+            "video": "assets/bloom-full.mp4",
+            "controls": true
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "It is now in Early Access on the Meta Quest Store."
+        ],
+        "figCols": "1fr 1fr",
+        "figs": [
+          {
+            "src": "assets/bloom-c1.jpg",
+            "video": "assets/bloom-c1.mp4"
+          },
+          {
+            "src": "assets/bloom-c2.jpg",
+            "video": "assets/bloom-c2.mp4"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1fr 1fr 1fr",
+        "figs": [
+          {
+            "src": "assets/bloom-s6.jpg"
+          },
+          {
+            "src": "assets/bloom-s7.jpg"
+          },
+          {
+            "src": "assets/bloom-s8.jpg"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "I worked on it as a 3D artist intern (December 2024 – May 2025), building the non-photorealistic look in Unity: shaders, custom brush and emissive textures."
+        ],
+        "figs": [
+          {
+            "src": "assets/bloom-tex.jpg",
+            "cap": "Base texture, emissive map and custom brush textures",
+            "width": "560px"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "label": "Meta Quest Store",
+        "href": "https://www.meta.com/experiences/blooming-conductor/28179683564955723/"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Gilded Core",
+    "year": "2025",
+    "type": "Art",
+    "cats": [
+      "Art"
+    ],
+    "role": "Solo",
+    "team": "",
+    "tools": "UE5",
+    "desc": "Durian-inspired neo-classical city center",
+    "img": "assets/gilded-cover.jpg",
+    "sections": [
+      {
+        "h": "",
+        "p": [
+          "Gilded Core is a durian-inspired, neo-classical administrative center. Radial roads suggest both central authority and a plant’s tendrils, and the palette follows a 60 / 30 / 10 split of yellow, green and red."
+        ],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/gilded-sketch.jpg",
+            "cap": "Early layout sketch: radial roads, steps and vegetation"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "I built it solo, covering the full pipeline: world-building, concept, modular assets, lighting and rendering. The architecture and props are original; vegetation and terrain use external assets."
+        ],
+        "figCols": "2.291fr 2.519fr",
+        "figs": [
+          {
+            "src": "assets/gilded-clay.jpg",
+            "cap": "Blockout"
+          },
+          {
+            "src": "assets/gilded-kit.jpg",
+            "cap": "Original architecture and props"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/gilded-r1.jpg"
+          },
+          {
+            "src": "assets/gilded-blender.jpg"
+          },
+          {
+            "src": "assets/gilded-light.jpg"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Echoing City",
+    "year": "2025",
+    "type": "Art",
+    "cats": [
+      "Art"
+    ],
+    "role": "Solo",
+    "team": "",
+    "tools": "Blender, Photoshop",
+    "desc": "Remote city built to listen for signals from the stars",
+    "img": "assets/echo-key.jpg",
+    "sections": [
+      {
+        "h": "",
+        "p": [
+          "Echoing City is a sci-fi concept environment: a remote city built to receive signals from the stars, after people discover that antique 20th-century radios can capture alien signals. Antennas and dishes define the skyline. I modeled it in Blender and painted over it in Photoshop."
+        ],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/echo-render.jpg"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1.505fr 0.515fr",
+        "figs": [
+          {
+            "src": "assets/echo-breakdown.jpg",
+            "cap": "Shot breakdown and references"
+          },
+          {
+            "src": "assets/echo-variants.jpg",
+            "cap": "Iterations"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Fries on the Pier",
+    "year": "2024",
+    "type": "Game",
+    "cats": [
+      "Game",
+      "AR & VR"
+    ],
+    "role": "Game design, production",
+    "team": "Zhuyao Li, Rourou Wen, Nuozhe Bai, Jing Xiao",
+    "tools": "UE5, VR",
+    "desc": "Snatch fries as a seagull in VR",
+    "links": [
+      {
+        "label": "Full Project PDF",
+        "href": "https://drive.google.com/file/d/1V_EutoK02trMS3rl4SI09cTFffBK8NUs/view?usp=sharing"
+      }
+    ],
+    "img": "assets/fries-key2.jpg",
+    "video": "assets/fries-key2.mp4",
+    "sections": [
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/fries-full.jpg",
+            "video": "assets/fries-full.mp4",
+            "controls": true
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [
+          "Fries on the Pier is a VR game where you play a seagull, unlocking heartwarming storylines one by one as you snatch fries from NPCs. The mechanics are light and approachable: a small escape from everyday life, built around flight and companionship."
+        ],
+        "figCols": "1fr 1fr",
+        "figs": [
+          {
+            "src": "assets/fries-g1.jpg"
+          },
+          {
+            "src": "assets/fries-g2.jpg"
+          }
+        ]
+      },
+      {
+        "h": "",
+        "p": [],
+        "figCols": "1fr",
+        "figs": [
+          {
+            "src": "assets/fries-npcs.png"
+          }
+        ]
+      }
+    ]
+  }
+];
+const SETS = {"fab":{"name":"Sharks Again and Again","course":"Intro to Fabrication","href":"https://pomiestone-del.github.io/sharks-again/","order":[21,12,13]}};
+const AWARDS = { 9: ['UIST 2026 Poster'], 16: ['alt.ctrl.GDC 2027 Finalist'], 12: ['430K+ views on Instagram'], 10: ['GGJ 2026 Best Gameplay', 'GGJ 2026 Best Teamwork'], 1: ['ICIAD Bronze Award', 'Asia Trans-a Design Bronze 2025'], 2: ['Asia Trans-a Design Gold 2025'] };
+const SECTION_TEMPLATE = [
+  ['Overview', '[ What it is and how people interact with it — 2–3 sentences. ]'],
+  ['My Role', '[ What you did yourself vs. with teammates; name collaborators. ]'],
+  ['How It Works', '[ Hardware, software, sensing — how the parts talk to each other. ]'],
+  ['Process', '[ Key prototypes, what failed, what changed after testing. ]'],
+  ['Outcome', '[ Where it was shown or published, recognition, what you learned. ]'],
+];
+const TOC = [['ss-about', 'About'], ['ss-story', 'Story'], ['ss-mechanics', 'Mechanics'], ['ss-win', 'Win Condition'], ['ss-levels', 'Level Design']];
+const BACK = 'index.html';
+const pad = n => String(n).padStart(3, '0');
+class Component extends DCLogic {
+  state = { layout: null, id: 1 };
+  asideRef = React.createRef(); edgeRef = React.createRef();
+  hookPlayers() {
+    const fmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+    document.querySelectorAll('[data-vwrap]').forEach(w => {
+      const v = w.querySelector('video'); if (!v) return;
+      const big = w.querySelector('[data-vplay]'), tog = w.querySelector('[data-vtoggle]'), seek = w.querySelector('[data-vseek]'), time = w.querySelector('[data-vtime]'), mute = w.querySelector('[data-vmute]'), vol = w.querySelector('[data-vvol]'), fs = w.querySelector('[data-vfs]'), bar = w.querySelector('[data-vbar]');
+      const sync = () => {
+        const p = v.paused;
+        if (big) { big.style.opacity = p ? '1' : '0'; big.style.pointerEvents = p ? 'auto' : 'none'; }
+        if (tog) tog.textContent = p ? '▶' : '❚❚';
+        if (mute) mute.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#F5F5F5" d="M4 9h4l5-4v14l-5-4H4z"/>' + ((v.muted || v.volume === 0) ? '<path d="M16 9l5 6M21 9l-5 6" stroke="#F5F5F5" stroke-width="2" stroke-linecap="round"/>' : '<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#F5F5F5" stroke-width="2" stroke-linecap="round"/>') + '</svg>';
+        if (vol && !w._vdrag) vol.value = String(v.muted ? 0 : Math.round(v.volume * 100));
+        if (time) time.textContent = fmt(v.currentTime) + ' / ' + fmt(v.duration);
+        if (seek && !w._drag && v.duration) seek.value = String(Math.round(v.currentTime / v.duration * 1000));
+        if (bar) bar.style.opacity = (p || w._hover) ? '1' : '0';
+      };
+      if (w._hooked === v) { sync(); return; }
+      w._hooked = v;
+      const toggle = (e) => { if (e) { e.preventDefault(); e.stopPropagation(); } if (v.paused) { const q = v.play(); if (q && q.catch) q.catch(() => {}); } else v.pause(); };
+      v.addEventListener('click', toggle); if (big) big.addEventListener('click', toggle); if (tog) tog.addEventListener('click', toggle);
+      ['play', 'pause', 'timeupdate', 'loadedmetadata', 'volumechange', 'ended', 'seeked'].forEach(ev => v.addEventListener(ev, sync));
+      if (seek) {
+        const go = () => { if (v.duration) v.currentTime = (+seek.value / 1000) * v.duration; if (time) time.textContent = fmt((+seek.value / 1000) * (v.duration || 0)) + ' / ' + fmt(v.duration); };
+        seek.addEventListener('pointerdown', () => { w._drag = true; });
+        seek.addEventListener('input', go);
+        seek.addEventListener('change', () => { go(); w._drag = false; });
+        seek.addEventListener('pointerup', () => { w._drag = false; });
+      }
+      if (mute) mute.addEventListener('click', (e) => { e.preventDefault(); if (v.muted || v.volume === 0) { v.muted = false; if (v.volume === 0) v.volume = 0.8; } else v.muted = true; sync(); });
+      if (vol) { vol.addEventListener('pointerdown', () => { w._vdrag = true; }); vol.addEventListener('pointerup', () => { w._vdrag = false; }); vol.addEventListener('input', () => { const x = +vol.value / 100; v.volume = x; v.muted = x === 0; }); vol.addEventListener('change', () => { w._vdrag = false; sync(); }); }
+      if (fs) fs.addEventListener('click', (e) => { e.preventDefault(); const el = w; if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen(); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
+      w.addEventListener('pointerenter', () => { w._hover = true; sync(); });
+      w.addEventListener('pointerleave', () => { w._hover = false; sync(); });
+      w.addEventListener('touchstart', () => { w._hover = true; sync(); clearTimeout(w._ht); w._ht = setTimeout(() => { w._hover = false; sync(); }, 2500); }, { passive: true });
+      sync();
+    });
+  }
+  kickVideos() { requestAnimationFrame(() => { this.hookPlayers(); document.querySelectorAll('main figure img, main figure video[data-loop]').forEach(m => { if (!m.closest('[data-vwrap]')) m.style.cursor = "url('assets/cursor-cloche-in.png') 18 14, zoom-in"; }); }); requestAnimationFrame(() => document.querySelectorAll('video[data-ctl]').forEach(v => { v.playsInline = true; })); requestAnimationFrame(() => { const play = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    if (!this.vio) this.vio = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; v.dataset.vis = e.isIntersecting ? '1' : ''; if (e.isIntersecting) play(v); else if (!v.paused) v.pause(); }), { rootMargin: '300px 0px' });
+    document.querySelectorAll('video[data-loop]').forEach(v => {
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true; v.setAttribute('loop', ''); v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    if (!v.dataset.hooked) { v.dataset.hooked = '1'; v.addEventListener('ended', () => { v.currentTime = 0; play(v); });
+      v.addEventListener('pause', () => { if (!document.hidden && v.dataset.vis && v.currentTime > 0) setTimeout(() => { if (v.paused && v.dataset.vis) play(v); }, 200); }); this.vio.observe(v); } }); }); }
+  componentDidUpdate() { this.kickVideos(); }
+  setupLightbox() {
+    if (this.onZoom) return;
+    const SEL = 'main figure img, main figure video[data-loop]';
+    const close = () => { const o = document.getElementById('hk-lightbox'); if (o) o.remove(); document.removeEventListener('keydown', this.onZoomKey); };
+    this.onZoomKey = (e) => { if (e.key === 'Escape') close(); };
+    this.onZoom = (e) => {
+      const el = e.target && e.target.closest ? e.target.closest(SEL) : null;
+      if (!el || el.closest('[data-vwrap]')) return;
+      e.preventDefault(); e.stopPropagation();
+      close();
+      const o = document.createElement('div'); o.id = 'hk-lightbox';
+      o.style.cssText = 'position:fixed; inset:0; z-index:9999; background:rgba(10,14,16,0.92); display:flex; align-items:center; justify-content:center; cursor:url(assets/cursor-cloche-out.png) 20 16, zoom-out; padding:4vh 4vw; box-sizing:border-box;';
+      let m;
+      if (el.tagName === 'VIDEO') { m = document.createElement('video'); m.src = el.currentSrc || el.src; m.muted = true; m.loop = true; m.autoplay = true; m.playsInline = true; m.setAttribute('playsinline', ''); m.currentTime = el.currentTime || 0; }
+      else { m = document.createElement('img'); m.src = el.currentSrc || el.src; m.alt = el.alt || ''; }
+      m.style.cssText = 'max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block; box-shadow:0 10px 40px rgba(0,0,0,0.5);';
+      const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.textContent = '×';
+      x.style.cssText = 'all:unset; position:absolute; top:14px; right:20px; color:#F5F5F5; font-size:36px; line-height:1; cursor:pointer; padding:4px 10px;';
+      o.appendChild(m); o.appendChild(x);
+      o.addEventListener('click', close);
+      document.body.appendChild(o); document.addEventListener('keydown', this.onZoomKey);
+      if (m.tagName === 'VIDEO') { const p = m.play(); if (p && p.catch) p.catch(() => {}); }
+    };
+    document.addEventListener('click', this.onZoom, true);
+  }
+  componentDidMount() {
+    this.setupLightbox();
+    this.kickVideos(); setTimeout(() => this.kickVideos(), 600); setTimeout(() => this.kickVideos(), 2000);
+    let id = parseInt(new URLSearchParams(location.search).get('id'), 10);
+    if (!WORKS.some(w => w.id === id)) { try { id = parseInt(localStorage.getItem('hk-dish'), 10); } catch (e) {} }
+    const lay = new URLSearchParams(location.search).get('layout') || localStorage.getItem('hk-detail-layout');
+    this.setState({ id: WORKS.some(w => w.id === id) ? id : 1, layout: lay });
+    this.onClick = (e) => {
+      const el = e.target.closest?.('button, a'); if (!el) return;
+      this.sfx(el.getAttribute('data-sfx') || 'link');
+    };
+    document.addEventListener('click', this.onClick, true);
+    this.syncEdge = () => { const a = this.asideRef.current, e = this.edgeRef.current; if (!a || !e) return; const y = '0 ' + (-a.scrollTop) + 'px'; e.querySelectorAll('[data-edge]').forEach(n => { n.style.webkitMaskPosition = y; n.style.maskPosition = y; }); };
+    requestAnimationFrame(() => { const a = this.asideRef.current; if (a) a.addEventListener('scroll', this.syncEdge, { passive: true }); });
+    this.mq = matchMedia('(max-width: 700px)'); this.onMq = () => this.setState({ mobile: this.mq.matches || /[?&]mobile=1/.test(location.search) }); this.onMq(); this.mq.addEventListener('change', this.onMq);
+    this.onShow = () => { if (this.actx && this.actx.state !== 'running' && this.actx.state !== 'closed') this.actx.resume().catch(() => {}); };
+    addEventListener('pageshow', this.onShow); document.addEventListener('visibilitychange', this.onShow);
+    this.onScroll = () => { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0;
+      const T = (this._toc && this._toc.length) ? this._toc : TOC; let cur = T[0][0]; for (const [id] of T) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.35) cur = id; }
+      if (cur !== this.state.sec) this.setState({ sec: cur }); }); };
+    addEventListener('scroll', this.onScroll, { passive: true });
+  }
+  goTo(id) { return (e) => { if (e && e.preventDefault) e.preventDefault(); try { localStorage.setItem('hk-dish', String(id)); } catch (err) {} this.setState({ id, sec: null }); scrollTo(0, 0); }; }
+  componentWillUnmount() { if (this.onZoom) document.removeEventListener('click', this.onZoom, true); this.mq?.removeEventListener('change', this.onMq); document.removeEventListener('click', this.onClick, true); removeEventListener('scroll', this.onScroll); }
+  sfx(kind, retry) {
+    if (localStorage.getItem('hk-muted') === '1') return;
+    try {
+      if (this.actx && this.actx.state === 'closed') { this.actx = null; this.out = null; }
+      const ctx = this.actx || (this.actx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' }));
+      if (ctx.state !== 'running') { if (!retry) ctx.resume().then(() => this.sfx(kind, true)).catch(() => {}); return; }
+      if (!this.out) { const c = ctx.createDynamicsCompressor(); c.threshold.value = -20; c.ratio.value = 8; this.out = ctx.createGain(); this.out.gain.value = 0.9; this.out.connect(c); c.connect(ctx.destination); }
+      const t = ctx.currentTime, j = 1 + (Math.random() - 0.5) * 0.06;
+      const tone = (f, at, dur, type = 'square', f2) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f * j, t + at);
+        if (f2) o.frequency.exponentialRampToValueAtTime(f2 * j, t + at + dur);
+        const v = (type === 'square' ? 0.035 : 0.075) * Math.min(1, Math.sqrt(1000 / f));
+        g.gain.setValueAtTime(0.0001, t + at); g.gain.linearRampToValueAtTime(v, t + at + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + at + dur);
+        o.connect(g); g.connect(this.out); o.start(t + at); o.stop(t + at + dur + 0.02);
+      };
+      if (kind === 'select') { tone(1047, 0, 0.06); tone(1568, 0.06, 0.12); }
+      else if (kind === 'tab') { tone(784, 0, 0.04); tone(1175, 0.04, 0.07); }
+      else if (kind === 'cursorUp') tone(660, 0, 0.06, 'square', 990);
+      else if (kind === 'cursorDown') tone(990, 0, 0.06, 'square', 660);
+      else { tone(988, 0, 0.05); tone(1319, 0.05, 0.05); tone(1976, 0.1, 0.14, 'triangle'); }
+    } catch (e) {}
+  }
+  renderVals() {
+    const layout = this.props.layout || 'b';
+    const i = Math.max(0, WORKS.findIndex(w => w.id === this.state.id)), w = WORKS[i], N = WORKS.length;
+    const P = WORKS[(i - 1 + N) % N], X = WORKS[(i + 1) % N];
+    const href = id => `?id=${id}`;
+    const ph = '#A7BECB';
+    const S = w.set && SETS[w.set];
+    const src = w.sections || (w.body ? [{ h: '', p: w.body }] : SECTION_TEMPLATE.map(([h, t]) => ({ h, p: [t] })));
+    const secs = src.map((x, k) => ({ showLinks: !w.img && k === 0 && !!(w.links && w.links.length), id: 'sec-' + (k + 1), n: String(src.slice(0, k + 1).filter(y => y.h).length).padStart(2, '0'), h: x.h, hasH: !!x.h,
+      ps: (x.p || []).map(t => ({ t, ink: /^\[/.test(t) ? '#A7BECB' : '#F5F5F5' })),
+      hasP: (x.p || []).length > 0,
+      quotes: (x.quotes || []).map(t => ({ t })), hasQuotes: !!(x.quotes && x.quotes.length),
+      figs: (x.figs || []).map(f => ({ ...f, href: f.href || f.src, width: x.figCols ? '100%' : (f.width || '100%'), isVid: !!f.video && !f.controls, isCtl: !!f.video && !!f.controls, isPic: !f.video })), figCols: (this.state.mobile ? '' : x.figCols) || '1fr', hasFigs: (x.figs || []).length > 0 }));
+    const hs = secs.filter(x => x.h); const tocList = hs.length ? [...hs.map(x => [x.id, x.h]), ...(w.pub ? [['sec-pub', 'Publication']] : [])] : [];
+    this._toc = tocList;
+    const set = S ? { ...S, count: pad(S.order.length).slice(1), pos: pad(S.order.indexOf(w.id) + 1).slice(1), items: S.order.map(id => { const o = WORKS.find(x => x.id === id); const on = id === w.id; return { title: o.title, wk: o.wk || '', href: href(id), go: this.goTo(id), tag: on ? 'Now Serving' : '', bg: on ? 'rgba(0,0,0,0.07)' : 'transparent', ink: '#1A1A1A', vis: on ? 'visible' : 'hidden', aria: on ? 'page' : 'false' }; }) } : null;
+    return {
+      backClick: () => { try { localStorage.setItem('hk-back', '1'); } catch (e) {} },
+      ...(() => { const f = { 'plex-sans': ["'IBM Plex Sans', system-ui, sans-serif", 'clamp(16px, 1.15vw, 18px)'], geist: ["'Geist', system-ui, sans-serif", 'clamp(16px, 1.15vw, 18px)'], 'plex-mono': ["'IBM Plex Mono', ui-monospace, monospace", 'clamp(15px, 1.05vw, 17px)'], cascadia: ["'Cascadia Mono', ui-monospace, monospace", 'clamp(15px, 1.05vw, 17px)'], martian: ["'Martian Mono', monospace", 'clamp(14px, 1vw, 16px)'] }[this.props.bodyFont ?? 'plex-sans'] || ["'IBM Plex Sans', sans-serif", '17px']; return { bodyFamily: f[0], bodySize: f[1] }; })(),
+      asideRef: this.asideRef, edgeRef: this.edgeRef,
+      hasSet: !!S, set: set || { items: [] },
+      ...(() => { const r = { narrower: [0, 1, 'clamp(240px, 22vw, 460px)'], narrow: [1, 3, '280px'], medium: [1, 2, '280px'], wide: [2, 3, '280px'] }[this.props.sidebar ?? 'narrower'] || [1, 4.5, '240px']; return { asideFlex: this.state.mobile ? '1 1 100%' : r[0] + ' 1 ' + r[2], mainFlex: r[1] + ' 1 520px' }; })(),
+      mo: this.state.mobile ? { pos: 'relative', h: 'auto', ov: 'visible', sw: 'none', edge: 'none', mainShift: '0' } : { pos: 'sticky', h: '100vh', ov: 'auto', sw: 'flex', edge: 'block', mainShift: '-8px' },
+      showToc: !this.state.mobile && tocList.length > 0,
+      hasCase: false, noCase: true,
+      toc: tocList.map(([id, label]) => { const on = (this.state.sec || tocList[0][0]) === id; return { href: '#' + id, label, vis: on ? 'visible' : 'hidden', anim: on ? 'hkblink 1s steps(1) infinite' : 'none', bg: on ? '#2B2B2B' : 'transparent', ink: on ? '#F5F5F5' : '#4A5560' }; }),
+      isA: layout === 'a', isB: layout === 'b', isC: layout === 'c',
+      switcher: [['a', '1a Spread'], ['b', '1b Split'], ['c', '1c Window']].map(([k, label]) => ({
+        label, bg: k === layout ? '#F5F5F5' : '#000', ink: k === layout ? '#000' : '#F5F5F5',
+        pick: () => { localStorage.setItem('hk-detail-layout', k); this.setState({ layout: k }); },
+      })),
+      total: pad(N), dots: '.'.repeat(200),
+      galleryCount: '04',
+      gallery: ['Sketch', 'Prototype', 'Playtest', 'Final Build'].map(label => ({ label })),
+      w: {
+        ...w, num: pad(i + 1), typeU: w.type, year: w.year || '20XX',
+        file: w.title.toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/_$/, '') + '.EXE',
+        img: !!w.img, noImg: !w.img, imgSrc: w.img || '', isVid: !!w.video, isPic: !w.video, bgImg: w.img ? `url("${w.img}")` : 'none', secs, awards: (AWARDS[w.id] || []).map(t => ({ t })), hasPub: !!w.pub, pubTop: !!w.pub && !!w.pubFirst, pubBottom: !!w.pub && !w.pubFirst, pub: w.pub ? { ...w.pub, url: 'https://doi.org/' + w.pub.doi } : { cite: '', doi: '', note: '', url: '#' },
+        meta: [{ k: 'Year', v: w.year || '20XX', vs: [w.year || '20XX'] }, { k: 'Type', v: w.cats.join(' · '), vs: w.cats }, ...(w.role ? [{ k: 'Role', v: w.role, vs: [w.role] }] : []), ...(w.team ? [{ k: 'Collaborators', v: w.team, vs: w.team.split(' · ') }] : [])],
+        body: w.body ? w.body.map(t => ({ t, ink: '#F5F5F5' })) : [
+          { t: '[ Project description: what it is, how it plays, and what you made. ]', ink: ph, op: 0.6 },
+          { t: '[ Your role and the process: research, prototyping, playtesting. ]', ink: ph, op: 0.6 },
+        ],
+        links: w.links || [], linksTop: !!(w.img && w.links && w.links.length),
+        backHref: `${BACK}#dish-${w.id}`,
+        prev: { title: P.title, href: href(P.id), go: this.goTo(P.id) }, next: { title: X.title, href: href(X.id), go: this.goTo(X.id) },
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
